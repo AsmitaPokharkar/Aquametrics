@@ -1,0 +1,139 @@
+{
+  "dataset_name": "baseline_100d",
+  "source_file": "hostel_a_baseline_100d.csv",
+  "data_origin": "original_notebook_synthetic",
+  "disclaimer": "SYNTHETIC DATA \u2014 Statistical relationships reflect synthetic generator assumptions and must NOT be presented as real-world empirical campus findings.",
+  "total_rows": 100,
+  "total_demand_liters": 4633510,
+  "zones": {
+    "Z1": {
+      "date_range": [
+        "2026-01-01",
+        "2026-04-10"
+      ],
+      "missing_counts": {
+        "demand_liters": 0,
+        "temperature_c": 0,
+        "rainfall_mm": 95
+      },
+      "demand_stats": {
+        "count": 100,
+        "mean": 46335.1,
+        "std": 6302.74,
+        "cv_percent": 13.6,
+        "min": 26688.0,
+        "q1": 42400.5,
+        "median": 46010.5,
+        "q3": 50529.25,
+        "max": 58695.0,
+        "iqr": 8128.75,
+        "skewness": -0.323,
+        "iqr_lower_fence": 30207.38,
+        "iqr_upper_fence": 62722.38,
+        "iqr_outliers_low": 2,
+        "iqr_outliers_high": 0
+      },
+      "temperature_stats": {
+        "count": 100,
+        "mean": 28.78,
+        "std": 4.46,
+        "cv_percent": 15.5,
+        "min": 19.0,
+        "q1": 25.5,
+        "median": 28.45,
+        "q3": 32.05,
+        "max": 41.5,
+        "iqr": 6.55,
+        "skewness": 0.326,
+        "iqr_lower_fence": 15.68,
+        "iqr_upper_fence": 41.87,
+        "iqr_outliers_low": 0,
+        "iqr_outliers_high": 0
+      },
+      "trend_slope_liters_per_day": 154.34,
+      "autocorrelation": {
+        "lag_1": 0.566,
+        "lag_7": 0.5072,
+        "lag_14": 0.3954
+      },
+      "weather_relationships": {
+        "corr_demand_vs_temp": 0.6036,
+        "corr_demand_vs_humidity": null,
+        "corr_demand_vs_rainfall": 0.034,
+        "rainfall_non_null_n": 5,
+        "mean_demand_temp_gt_25c": 47338.86,
+        "mean_demand_temp_le_25c": 42055.89,
+        "mean_demand_rainy_days": 39291.5,
+        "mean_demand_dry_days": 37151.67
+      },
+      "calendar_breakdowns": {
+        "by_day_type": {
+          "holiday": {
+            "count": 2,
+            "mean_liters": 27017.0
+          },
+          "weekday": {
+            "count": 70,
+            "mean_liters": 47795.41
+          },
+          "weekend": {
+            "count": 28,
+            "mean_liters": 44064.18
+          }
+        },
+        "by_month": {
+          "01": {
+            "count": 31,
+            "mean_liters": 41398.32
+          },
+          "02": {
+            "count": 28,
+            "mean_liters": 43899.11
+          },
+          "03": {
+            "count": 31,
+            "mean_liters": 51317.55
+          },
+          "04": {
+            "count": 10,
+            "mean_liters": 53014.3
+          }
+        },
+        "by_dayofweek": {
+          "0": {
+            "count": 14,
+            "mean_liters": 46723.71
+          },
+          "1": {
+            "count": 14,
+            "mean_liters": 46723.5
+          },
+          "2": {
+            "count": 14,
+            "mean_liters": 47654.21
+          },
+          "3": {
+            "count": 15,
+            "mean_liters": 47538.33
+          },
+          "4": {
+            "count": 15,
+            "mean_liters": 47414.53
+          },
+          "5": {
+            "count": 14,
+            "mean_liters": 44565.29
+          },
+          "6": {
+            "count": 14,
+            "mean_liters": 43563.07
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Baseline rainfall_mm is NULL for 95 of 100 rows (only rows 0-4 printed in notebook Cell 5); rainfall correlation is computed only on n=5 non-null rows and is NOT statistically reliable.",
+    "Original notebook temperature formula peaks in April while seasonal_factor peaks Jun-Aug (outside the 100-day Jan-Apr window)."
+  ]
+}

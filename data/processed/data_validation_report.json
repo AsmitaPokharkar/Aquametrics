@@ -1,0 +1,29 @@
+{
+  "baseline_100d": {
+    "file": "hostel_a_baseline_100d.csv",
+    "row_count": 100,
+    "zone_count": 1,
+    "null_counts": {
+      "rainfall_mm": 95
+    },
+    "duplicate_keys": 0,
+    "date_gaps": 0,
+    "passed": true,
+    "issues": [],
+    "warnings": [
+      "Column 'rainfall_mm' has 95 NULL rows (expected for baseline notebook output)."
+    ]
+  },
+  "synthetic_2y_5zones": {
+    "file": "campus_water_synthetic_2y_5zones.csv",
+    "row_count": 3650,
+    "zone_count": 5,
+    "null_counts": {},
+    "duplicate_keys": 0,
+    "date_gaps": 0,
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "all_passed": true
+}

@@ -1,0 +1,48 @@
+{
+  "file": "campus_water_synthetic_2y_5zones.csv",
+  "data_origin": "upgraded_synthetic_v2",
+  "disclaimer": "SYNTHETIC DATA \u2014 NOT REAL-WORLD CAMPUS MEASUREMENTS",
+  "seed": 2026,
+  "start_date": "2024-01-01",
+  "end_date": "2025-12-30",
+  "n_days": 730,
+  "n_zones": 5,
+  "total_rows": 3650,
+  "total_injected_anomalies": 24,
+  "anomaly_counts_by_type": {
+    "pipe_leak": 17,
+    "meter_spike": 2,
+    "valve_burst": 3,
+    "supply_drop": 2
+  },
+  "zone_summary": {
+    "Z1": {
+      "zone_name": "Hostel A",
+      "mean_demand_liters": 47700.13
+    },
+    "Z2": {
+      "zone_name": "Hostel B",
+      "mean_demand_liters": 40841.22
+    },
+    "Z3": {
+      "zone_name": "Academic Block",
+      "mean_demand_liters": 28021.85
+    },
+    "Z4": {
+      "zone_name": "Canteen",
+      "mean_demand_liters": 24634.24
+    },
+    "Z5": {
+      "zone_name": "Gardens & Grounds",
+      "mean_demand_liters": 19801.75
+    }
+  },
+  "improvements_over_baseline": [
+    "Aligned western-India temperature curve (peaks Apr-May, cools in Jun-Sep monsoon).",
+    "Added realistic monsoon rainfall intensity and relative humidity.",
+    "Expanded from 1 zone (100 days) to 5 campus zones (730 days = 3,650 rows).",
+    "Added academic calendar regimes (regular semester, exams, summer/winter vacations).",
+    "Injected labeled anomalies (pipe_leak, valve_burst, meter_spike, supply_drop) for evaluation.",
+    "Added AR(1) temporal autocorrelation for realistic forecasting benchmarks."
+  ]
+}

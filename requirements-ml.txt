@@ -1,0 +1,3 @@
+# Heavy / optional ML dependencies (install after requirements.txt)
+xgboost>=2.0.0,<3.0.0
+tensorflow>=2.16.0,<2.19.0

@@ -1,0 +1,1595 @@
+{
+  "stage": "2.5.2 \u2014 Pump Scheduling, Energy, Cost and CO2 Analytics",
+  "disclaimer": "SYNTHETIC DATA & ILLUSTRATIVE ASSUMPTIONS \u2014 Pump ratings, tank capacities, tariffs, and emissions factors are assumed configuration values from configs/default_config.yaml, NOT verified campus infrastructure measurements or guaranteed savings.",
+  "reliability_tradeoff_note": "Forecast-basis zero shortage does NOT establish actual operational reliability, and the energy reduction versus the oversized fixed baseline is NOT an unconditional operational saving. In the paired post-hoc realized-demand replay, the fixed baseline buffers forecast error via higher pumping (with large overflow), whereas the leaner demand-responsive heuristic with a 10% point-forecast buffer incurs realized shortages and frequent reserve breaches.",
+  "power_calculation_note": "Portfolio report uses PowerMethod.RATED_ELECTRICAL directly from default_config.yaml (pump_power_kw); efficiency is NOT applied a second time. PowerMethod.HYDRAULIC (rho * g * Q * H / 1000 / efficiency) is implemented and unit-tested separately.",
+  "optimality_note": "demand_responsive_heuristic is a deterministic greedy heuristic (lowest tariff window and lowest specific-energy pump first), NOT a globally optimal LP/MILP solution.",
+  "assumptions": {
+    "off_peak_tariff_inr_per_kwh": 6.5,
+    "peak_tariff_inr_per_kwh": 9.5,
+    "grid_co2_kg_per_kwh": 0.8,
+    "safety_buffer_ratio": 0.1,
+    "min_tank_reserve_ratio": 0.15,
+    "initial_storage_ratio": 0.5,
+    "max_hours_per_pump_per_day": 12.0
+  },
+  "portfolio_totals": {
+    "fixed_baseline_on_forecast": {
+      "pumped": 25190000.0,
+      "runtime": 1567.5,
+      "energy": 12127.5,
+      "cost": 78828.75,
+      "co2": 9702.0,
+      "shortage": 0.0,
+      "overflow": 7458832.33
+    },
+    "demand_responsive_on_forecast": {
+      "pumped": 17502430.595,
+      "runtime": 1074.8217,
+      "energy": 8454.6461,
+      "cost": 54955.2,
+      "co2": 6763.7169,
+      "shortage": 0.0,
+      "overflow": 0.0
+    },
+    "oracle_benchmark_on_actuals": {
+      "pumped": 17710497.1,
+      "runtime": 1087.0811,
+      "energy": 8555.8211,
+      "cost": 55612.8371,
+      "co2": 6844.6568,
+      "shortage": 0.0,
+      "overflow": 0.0
+    }
+  },
+  "portfolio_responsive_vs_baseline": {
+    "pumped_liters": {
+      "absolute_delta": -7687569.405,
+      "percent_delta": -30.5183
+    },
+    "energy_kwh": {
+      "absolute_delta": -3672.8539,
+      "percent_delta": -30.2853
+    },
+    "electricity_cost_inr": {
+      "absolute_delta": -23873.55,
+      "percent_delta": -30.2853
+    },
+    "co2_kg": {
+      "absolute_delta": -2938.2831,
+      "percent_delta": -30.2853
+    },
+    "overflow_liters": {
+      "absolute_delta": -7458832.33,
+      "percent_delta": -100.0
+    },
+    "shortage_liters": {
+      "absolute_delta": 0.0,
+      "percent_delta": null
+    }
+  },
+  "portfolio_post_hoc_realized_totals": {
+    "fixed_baseline_replay": {
+      "actual_demand": 17797310.0,
+      "scheduled_pumped": 25190000.0,
+      "delivered": 17797310.0,
+      "realized_shortage": 0.0,
+      "realized_overflow": 7250190.0,
+      "realized_days_below_reserve_sum": 0.0,
+      "schedule_runtime": 1567.5,
+      "schedule_energy": 12127.5,
+      "schedule_cost": 78828.75,
+      "schedule_co2": 9702.0,
+      "demand_satisfaction_pct": 100.0,
+      "demand_satisfaction_display": "100.00%"
+    },
+    "demand_responsive_replay": {
+      "actual_demand": 17797310.0,
+      "scheduled_pumped": 17502430.595,
+      "delivered": 17550076.101,
+      "realized_shortage": 247233.899,
+      "realized_overflow": 0.0,
+      "realized_days_below_reserve_sum": 303.0,
+      "schedule_runtime": 1074.8217,
+      "schedule_energy": 8454.6461,
+      "schedule_cost": 54955.2,
+      "schedule_co2": 6763.7169,
+      "demand_satisfaction_pct": 98.61083557571341,
+      "demand_satisfaction_display": "98.61%"
+    }
+  },
+  "portfolio_post_hoc_responsive_vs_baseline": {
+    "delivered_liters": {
+      "absolute_delta": -247233.899,
+      "percent_delta": -1.3892
+    },
+    "realized_shortage_liters": {
+      "absolute_delta": 247233.899,
+      "percent_delta": null
+    },
+    "realized_overflow_liters": {
+      "absolute_delta": -7250190.0,
+      "percent_delta": -100.0
+    },
+    "realized_days_below_reserve_sum_delta": 303,
+    "schedule_energy_kwh": {
+      "absolute_delta": -3672.8539,
+      "percent_delta": -30.2853
+    },
+    "schedule_electricity_cost_inr": {
+      "absolute_delta": -23873.55,
+      "percent_delta": -30.2853
+    },
+    "schedule_co2_kg": {
+      "absolute_delta": -2938.2831,
+      "percent_delta": -30.2853
+    }
+  },
+  "zones": {
+    "Z1": {
+      "zone_id": "Z1",
+      "date_range": [
+        "2025-09-12",
+        "2025-12-30"
+      ],
+      "n_days": 110,
+      "scenarios": {
+        "fixed_baseline_on_forecast": {
+          "zone_id": "Z1",
+          "strategy": "fixed_baseline_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "fixed_baseline_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 5212798.1,
+          "total_pumped_liters": 6600000.0,
+          "total_delivered_liters": 5212798.1,
+          "total_runtime_hours": 330.0,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 25.0,
+          "total_energy_kwh": 3300.0,
+          "specific_energy_kwh_per_kl": 0.5,
+          "total_electricity_cost_inr": 21450.0,
+          "total_co2_kg": 2640.0,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 1349701.9,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 107,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 74645.6204,
+          "min_storage_liters": 49308.99,
+          "tank_utilization_pct": 99.5275,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 4.656612873077393e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "demand_responsive_on_forecast": {
+          "zone_id": "Z1",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "demand_responsive_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 5212798.1,
+          "total_pumped_liters": 5190187.66,
+          "total_delivered_liters": 5212798.1,
+          "total_runtime_hours": 259.5094,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 19.6598,
+          "total_energy_kwh": 2595.0938,
+          "specific_energy_kwh_per_kl": 0.5,
+          "total_electricity_cost_inr": 16868.1099,
+          "total_co2_kg": 2076.0751,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 15988.9074,
+          "min_storage_liters": 13529.274,
+          "tank_utilization_pct": 21.3185,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 2.270098775625229e-09,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "oracle_benchmark_on_actuals": {
+          "zone_id": "Z1",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "oracle_actual",
+          "mode_label": "ORACLE_BENCHMARK_ONLY \u2014 Uses actual future demand; non-operational theoretical reference",
+          "is_theoretical_oracle": true,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 5258827.0,
+          "total_pumped_liters": 5236127.8,
+          "total_delivered_liters": 5258827.0,
+          "total_runtime_hours": 261.8064,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 19.8338,
+          "total_energy_kwh": 2618.0639,
+          "specific_energy_kwh_per_kl": 0.5,
+          "total_electricity_cost_inr": 17017.4154,
+          "total_co2_kg": 2094.4511,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 16030.7518,
+          "min_storage_liters": 13963.4,
+          "tank_utilization_pct": 21.3743,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 1.1204974725842476e-09,
+          "is_feasible": true,
+          "constraint_violations": []
+        }
+      },
+      "responsive_vs_baseline": {
+        "pumped_liters": {
+          "absolute_delta": -1409812.34,
+          "percent_delta": -21.3608
+        },
+        "energy_kwh": {
+          "absolute_delta": -704.9062,
+          "percent_delta": -21.3608
+        },
+        "electricity_cost_inr": {
+          "absolute_delta": -4581.8901,
+          "percent_delta": -21.3608
+        },
+        "co2_kg": {
+          "absolute_delta": -563.9249,
+          "percent_delta": -21.3608
+        },
+        "overflow_liters": {
+          "absolute_delta": -1349701.9,
+          "percent_delta": -100.0
+        },
+        "shortage_liters": {
+          "absolute_delta": 0.0,
+          "percent_delta": null
+        }
+      },
+      "post_hoc_realized_demand_comparison": {
+        "evaluation_note": "Paired diagnostic replay ONLY \u2014 neither schedule saw future actual demand when generated. Energy, cost, and CO2 remain attributed to the original forecast-basis schedule; shortages, overflow, and reserve breaches reflect realized performance.",
+        "fixed_baseline_replay": {
+          "zone_id": "Z1",
+          "original_strategy": "fixed_baseline_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 5258827.0,
+          "scheduled_pumped_liters": 6600000.0,
+          "total_delivered_liters": 5258827.0,
+          "realized_shortage_liters": 0.0,
+          "realized_days_with_shortage": 0,
+          "realized_overflow_liters": 1303673.0,
+          "realized_days_with_overflow": 103,
+          "realized_days_below_reserve": 0,
+          "realized_avg_storage_liters": 73933.0727,
+          "realized_min_storage_liters": 39946.0,
+          "realized_demand_satisfaction_pct": 100.0,
+          "realized_demand_satisfaction_display": "100.00%",
+          "schedule_runtime_hours": 330.0,
+          "schedule_energy_kwh": 3300.0,
+          "schedule_electricity_cost_inr": 21450.0,
+          "schedule_co2_kg": 2640.0,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 0.0,
+          "is_feasible_realized": true,
+          "constraint_violations_realized": []
+        },
+        "demand_responsive_replay": {
+          "zone_id": "Z1",
+          "original_strategy": "demand_responsive_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 5258827.0,
+          "scheduled_pumped_liters": 5190187.66,
+          "total_delivered_liters": 5214051.066,
+          "realized_shortage_liters": 44775.934,
+          "realized_days_with_shortage": 15,
+          "realized_overflow_liters": 0.0,
+          "realized_days_with_overflow": 0,
+          "realized_days_below_reserve": 35,
+          "realized_avg_storage_liters": 13337.9084,
+          "realized_min_storage_liters": 0.0,
+          "realized_demand_satisfaction_pct": 99.14855662679149,
+          "realized_demand_satisfaction_display": "99.15%",
+          "schedule_runtime_hours": 259.5094,
+          "schedule_energy_kwh": 2595.0938,
+          "schedule_electricity_cost_inr": 16868.1099,
+          "schedule_co2_kg": 2076.0751,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 7.712515071034431e-10,
+          "is_feasible_realized": false,
+          "constraint_violations_realized": [
+            "realized_unmet_demand=44775.93L across 15d",
+            "realized_days_below_reserve=35"
+          ]
+        },
+        "responsive_vs_baseline_realized": {
+          "delivered_liters": {
+            "absolute_delta": -44775.934,
+            "percent_delta": -0.8514
+          },
+          "shortage_liters": {
+            "absolute_delta": 44775.934,
+            "percent_delta": null
+          },
+          "overflow_liters": {
+            "absolute_delta": -1303673.0,
+            "percent_delta": -100.0
+          },
+          "days_below_reserve_delta": 35,
+          "schedule_energy_kwh": {
+            "absolute_delta": -704.9062,
+            "percent_delta": -21.3608
+          },
+          "schedule_electricity_cost_inr": {
+            "absolute_delta": -4581.8901,
+            "percent_delta": -21.3608
+          },
+          "schedule_co2_kg": {
+            "absolute_delta": -563.9249,
+            "percent_delta": -21.3608
+          }
+        }
+      },
+      "pump_config": {
+        "pumps": [
+          {
+            "pump_id": "Z1_P1",
+            "capacity_lph": 20000.0,
+            "max_hours_per_day": 12.0,
+            "power_method": "rated_electrical_power",
+            "total_dynamic_head_m": null,
+            "pump_efficiency": null,
+            "rated_electrical_power_kw": 10.0,
+            "water_density_kg_m3": 1000.0,
+            "gravity_m_s2": 9.80665,
+            "hydraulic_power_kw": null,
+            "electrical_power_kw": 10.0
+          }
+        ],
+        "time_windows": [
+          {
+            "name": "off_peak_night",
+            "start_hour": 0,
+            "end_hour": 6,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "standard_day",
+            "start_hour": 6,
+            "end_hour": 17,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "peak_evening",
+            "start_hour": 17,
+            "end_hour": 22,
+            "tariff_inr_per_kwh": 9.5,
+            "is_permitted": true
+          },
+          {
+            "name": "off_peak_late",
+            "start_hour": 22,
+            "end_hour": 24,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          }
+        ],
+        "grid_co2_kg_per_kwh": 0.8,
+        "fixed_baseline_hours_per_day": 3.0,
+        "max_total_station_hours_per_day": null,
+        "target_reserve_buffer_ratio": 0.1
+      },
+      "tank_assumptions": {
+        "tank_capacity_liters": 75000,
+        "initial_storage_liters": 37500.0,
+        "min_reserve_liters": 11250.0,
+        "enforce_reserve_floor": false
+      }
+    },
+    "Z2": {
+      "zone_id": "Z2",
+      "date_range": [
+        "2025-09-12",
+        "2025-12-30"
+      ],
+      "n_days": 110,
+      "scenarios": {
+        "fixed_baseline_on_forecast": {
+          "zone_id": "Z2",
+          "strategy": "fixed_baseline_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "fixed_baseline_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 4463147.09,
+          "total_pumped_liters": 6050000.0,
+          "total_delivered_liters": 4463147.09,
+          "total_runtime_hours": 302.5,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 22.9167,
+          "total_energy_kwh": 3025.0,
+          "specific_energy_kwh_per_kl": 0.5,
+          "total_electricity_cost_inr": 19662.5,
+          "total_co2_kg": 2420.0,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 1554352.91,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 108,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 64767.0862,
+          "min_storage_liters": 44332.27,
+          "tank_utilization_pct": 99.6417,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 9.313225746154785e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "demand_responsive_on_forecast": {
+          "zone_id": "Z2",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "demand_responsive_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 4463147.09,
+          "total_pumped_liters": 4443481.11,
+          "total_delivered_liters": 4463147.09,
+          "total_runtime_hours": 222.1741,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 16.8314,
+          "total_energy_kwh": 2221.7406,
+          "specific_energy_kwh_per_kl": 0.5,
+          "total_electricity_cost_inr": 14441.3136,
+          "total_co2_kg": 1777.3924,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 13807.4064,
+          "min_storage_liters": 11753.072,
+          "tank_utilization_pct": 21.2422,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 1.4151737559586763e-09,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "oracle_benchmark_on_actuals": {
+          "zone_id": "Z2",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "oracle_actual",
+          "mode_label": "ORACLE_BENCHMARK_ONLY \u2014 Uses actual future demand; non-operational theoretical reference",
+          "is_theoretical_oracle": true,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 4548122.0,
+          "total_pumped_liters": 4528397.0,
+          "total_delivered_liters": 4548122.0,
+          "total_runtime_hours": 226.4198,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 17.153,
+          "total_energy_kwh": 2264.1985,
+          "specific_energy_kwh_per_kl": 0.5,
+          "total_electricity_cost_inr": 14717.2902,
+          "total_co2_kg": 1811.3588,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 13884.6564,
+          "min_storage_liters": 12147.5,
+          "tank_utilization_pct": 21.361,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 0.0,
+          "is_feasible": true,
+          "constraint_violations": []
+        }
+      },
+      "responsive_vs_baseline": {
+        "pumped_liters": {
+          "absolute_delta": -1606518.89,
+          "percent_delta": -26.554
+        },
+        "energy_kwh": {
+          "absolute_delta": -803.2594,
+          "percent_delta": -26.554
+        },
+        "electricity_cost_inr": {
+          "absolute_delta": -5221.1864,
+          "percent_delta": -26.554
+        },
+        "co2_kg": {
+          "absolute_delta": -642.6076,
+          "percent_delta": -26.554
+        },
+        "overflow_liters": {
+          "absolute_delta": -1554352.91,
+          "percent_delta": -100.0
+        },
+        "shortage_liters": {
+          "absolute_delta": 0.0,
+          "percent_delta": null
+        }
+      },
+      "post_hoc_realized_demand_comparison": {
+        "evaluation_note": "Paired diagnostic replay ONLY \u2014 neither schedule saw future actual demand when generated. Energy, cost, and CO2 remain attributed to the original forecast-basis schedule; shortages, overflow, and reserve breaches reflect realized performance.",
+        "fixed_baseline_replay": {
+          "zone_id": "Z2",
+          "original_strategy": "fixed_baseline_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 4548122.0,
+          "scheduled_pumped_liters": 6050000.0,
+          "total_delivered_liters": 4548122.0,
+          "realized_shortage_liters": 0.0,
+          "realized_days_with_shortage": 0,
+          "realized_overflow_liters": 1469378.0,
+          "realized_days_with_overflow": 105,
+          "realized_days_below_reserve": 0,
+          "realized_avg_storage_liters": 64660.8455,
+          "realized_min_storage_liters": 44068.0,
+          "realized_demand_satisfaction_pct": 100.0,
+          "realized_demand_satisfaction_display": "100.00%",
+          "schedule_runtime_hours": 302.5,
+          "schedule_energy_kwh": 3025.0,
+          "schedule_electricity_cost_inr": 19662.5,
+          "schedule_co2_kg": 2420.0,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 0.0,
+          "is_feasible_realized": true,
+          "constraint_violations_realized": []
+        },
+        "demand_responsive_replay": {
+          "zone_id": "Z2",
+          "original_strategy": "demand_responsive_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 4548122.0,
+          "scheduled_pumped_liters": 4443481.11,
+          "total_delivered_liters": 4475022.662,
+          "realized_shortage_liters": 73099.338,
+          "realized_days_with_shortage": 31,
+          "realized_overflow_liters": 0.0,
+          "realized_days_with_overflow": 0,
+          "realized_days_below_reserve": 95,
+          "realized_avg_storage_liters": 3178.1985,
+          "realized_min_storage_liters": 0.0,
+          "realized_demand_satisfaction_pct": 98.39275775803726,
+          "realized_demand_satisfaction_display": "98.39%",
+          "schedule_runtime_hours": 222.1741,
+          "schedule_energy_kwh": 2221.7406,
+          "schedule_electricity_cost_inr": 14441.3136,
+          "schedule_co2_kg": 1777.3924,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 3.5652192309498787e-10,
+          "is_feasible_realized": false,
+          "constraint_violations_realized": [
+            "realized_unmet_demand=73099.34L across 31d",
+            "realized_days_below_reserve=95"
+          ]
+        },
+        "responsive_vs_baseline_realized": {
+          "delivered_liters": {
+            "absolute_delta": -73099.338,
+            "percent_delta": -1.6072
+          },
+          "shortage_liters": {
+            "absolute_delta": 73099.338,
+            "percent_delta": null
+          },
+          "overflow_liters": {
+            "absolute_delta": -1469378.0,
+            "percent_delta": -100.0
+          },
+          "days_below_reserve_delta": 95,
+          "schedule_energy_kwh": {
+            "absolute_delta": -803.2594,
+            "percent_delta": -26.554
+          },
+          "schedule_electricity_cost_inr": {
+            "absolute_delta": -5221.1864,
+            "percent_delta": -26.554
+          },
+          "schedule_co2_kg": {
+            "absolute_delta": -642.6076,
+            "percent_delta": -26.554
+          }
+        }
+      },
+      "pump_config": {
+        "pumps": [
+          {
+            "pump_id": "Z2_P1",
+            "capacity_lph": 20000.0,
+            "max_hours_per_day": 12.0,
+            "power_method": "rated_electrical_power",
+            "total_dynamic_head_m": null,
+            "pump_efficiency": null,
+            "rated_electrical_power_kw": 10.0,
+            "water_density_kg_m3": 1000.0,
+            "gravity_m_s2": 9.80665,
+            "hydraulic_power_kw": null,
+            "electrical_power_kw": 10.0
+          }
+        ],
+        "time_windows": [
+          {
+            "name": "off_peak_night",
+            "start_hour": 0,
+            "end_hour": 6,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "standard_day",
+            "start_hour": 6,
+            "end_hour": 17,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "peak_evening",
+            "start_hour": 17,
+            "end_hour": 22,
+            "tariff_inr_per_kwh": 9.5,
+            "is_permitted": true
+          },
+          {
+            "name": "off_peak_late",
+            "start_hour": 22,
+            "end_hour": 24,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          }
+        ],
+        "grid_co2_kg_per_kwh": 0.8,
+        "fixed_baseline_hours_per_day": 2.75,
+        "max_total_station_hours_per_day": null,
+        "target_reserve_buffer_ratio": 0.1
+      },
+      "tank_assumptions": {
+        "tank_capacity_liters": 65000,
+        "initial_storage_liters": 32500.0,
+        "min_reserve_liters": 9750.0,
+        "enforce_reserve_floor": false
+      }
+    },
+    "Z3": {
+      "zone_id": "Z3",
+      "date_range": [
+        "2025-09-12",
+        "2025-12-30"
+      ],
+      "n_days": 110,
+      "scenarios": {
+        "fixed_baseline_on_forecast": {
+          "zone_id": "Z3",
+          "strategy": "fixed_baseline_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "fixed_baseline_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 3022779.93,
+          "total_pumped_liters": 5280000.0,
+          "total_delivered_liters": 3022779.93,
+          "total_runtime_hours": 330.0,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 25.0,
+          "total_energy_kwh": 2475.0,
+          "specific_energy_kwh_per_kl": 0.4688,
+          "total_electricity_cost_inr": 16087.5,
+          "total_co2_kg": 1980.0,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 2227220.07,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 109,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 59842.7456,
+          "min_storage_liters": 42702.02,
+          "tank_utilization_pct": 99.7379,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 0.0,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "demand_responsive_on_forecast": {
+          "zone_id": "Z3",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "demand_responsive_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 3022779.93,
+          "total_pumped_liters": 3004409.827,
+          "total_delivered_liters": 3022779.93,
+          "total_runtime_hours": 187.7756,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 14.2254,
+          "total_energy_kwh": 1408.3171,
+          "specific_energy_kwh_per_kl": 0.4687,
+          "total_electricity_cost_inr": 9154.0612,
+          "total_co2_kg": 1126.6537,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 11855.9449,
+          "min_storage_liters": 9120.372,
+          "tank_utilization_pct": 19.7599,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 8.149072527885437e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "oracle_benchmark_on_actuals": {
+          "zone_id": "Z3",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "oracle_actual",
+          "mode_label": "ORACLE_BENCHMARK_ONLY \u2014 Uses actual future demand; non-operational theoretical reference",
+          "is_theoretical_oracle": true,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 3057620.0,
+          "total_pumped_liters": 3038852.9,
+          "total_delivered_liters": 3057620.0,
+          "total_runtime_hours": 189.9283,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 14.3885,
+          "total_energy_kwh": 1424.4623,
+          "specific_energy_kwh_per_kl": 0.4688,
+          "total_electricity_cost_inr": 9259.0049,
+          "total_co2_kg": 1139.5698,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 11792.4409,
+          "min_storage_liters": 9467.8,
+          "tank_utilization_pct": 19.6541,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 1.025910023599863e-09,
+          "is_feasible": true,
+          "constraint_violations": []
+        }
+      },
+      "responsive_vs_baseline": {
+        "pumped_liters": {
+          "absolute_delta": -2275590.173,
+          "percent_delta": -43.0983
+        },
+        "energy_kwh": {
+          "absolute_delta": -1066.6829,
+          "percent_delta": -43.0983
+        },
+        "electricity_cost_inr": {
+          "absolute_delta": -6933.4388,
+          "percent_delta": -43.0983
+        },
+        "co2_kg": {
+          "absolute_delta": -853.3463,
+          "percent_delta": -43.0983
+        },
+        "overflow_liters": {
+          "absolute_delta": -2227220.07,
+          "percent_delta": -100.0
+        },
+        "shortage_liters": {
+          "absolute_delta": 0.0,
+          "percent_delta": null
+        }
+      },
+      "post_hoc_realized_demand_comparison": {
+        "evaluation_note": "Paired diagnostic replay ONLY \u2014 neither schedule saw future actual demand when generated. Energy, cost, and CO2 remain attributed to the original forecast-basis schedule; shortages, overflow, and reserve breaches reflect realized performance.",
+        "fixed_baseline_replay": {
+          "zone_id": "Z3",
+          "original_strategy": "fixed_baseline_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 3057620.0,
+          "scheduled_pumped_liters": 5280000.0,
+          "total_delivered_liters": 3057620.0,
+          "realized_shortage_liters": 0.0,
+          "realized_days_with_shortage": 0,
+          "realized_overflow_liters": 2192380.0,
+          "realized_days_with_overflow": 109,
+          "realized_days_below_reserve": 0,
+          "realized_avg_storage_liters": 59816.8273,
+          "realized_min_storage_liters": 39851.0,
+          "realized_demand_satisfaction_pct": 100.0,
+          "realized_demand_satisfaction_display": "100.00%",
+          "schedule_runtime_hours": 330.0,
+          "schedule_energy_kwh": 2475.0,
+          "schedule_electricity_cost_inr": 16087.5,
+          "schedule_co2_kg": 1980.0,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 0.0,
+          "is_feasible_realized": true,
+          "constraint_violations_realized": []
+        },
+        "demand_responsive_replay": {
+          "zone_id": "Z3",
+          "original_strategy": "demand_responsive_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 3057620.0,
+          "scheduled_pumped_liters": 3004409.827,
+          "total_delivered_liters": 3006571.269,
+          "realized_shortage_liters": 51048.731,
+          "realized_days_with_shortage": 29,
+          "realized_overflow_liters": 0.0,
+          "realized_days_with_overflow": 0,
+          "realized_days_below_reserve": 65,
+          "realized_avg_storage_liters": 10795.6527,
+          "realized_min_storage_liters": 0.0,
+          "realized_demand_satisfaction_pct": 98.33044227209398,
+          "realized_demand_satisfaction_display": "98.33%",
+          "schedule_runtime_hours": 187.7756,
+          "schedule_energy_kwh": 1408.3171,
+          "schedule_electricity_cost_inr": 9154.0612,
+          "schedule_co2_kg": 1126.6537,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 1.4042598195374012e-09,
+          "is_feasible_realized": false,
+          "constraint_violations_realized": [
+            "realized_unmet_demand=51048.73L across 29d",
+            "realized_days_below_reserve=65"
+          ]
+        },
+        "responsive_vs_baseline_realized": {
+          "delivered_liters": {
+            "absolute_delta": -51048.731,
+            "percent_delta": -1.6696
+          },
+          "shortage_liters": {
+            "absolute_delta": 51048.731,
+            "percent_delta": null
+          },
+          "overflow_liters": {
+            "absolute_delta": -2192380.0,
+            "percent_delta": -100.0
+          },
+          "days_below_reserve_delta": 65,
+          "schedule_energy_kwh": {
+            "absolute_delta": -1066.6829,
+            "percent_delta": -43.0983
+          },
+          "schedule_electricity_cost_inr": {
+            "absolute_delta": -6933.4388,
+            "percent_delta": -43.0983
+          },
+          "schedule_co2_kg": {
+            "absolute_delta": -853.3463,
+            "percent_delta": -43.0983
+          }
+        }
+      },
+      "pump_config": {
+        "pumps": [
+          {
+            "pump_id": "Z3_P1",
+            "capacity_lph": 16000.0,
+            "max_hours_per_day": 12.0,
+            "power_method": "rated_electrical_power",
+            "total_dynamic_head_m": null,
+            "pump_efficiency": null,
+            "rated_electrical_power_kw": 7.5,
+            "water_density_kg_m3": 1000.0,
+            "gravity_m_s2": 9.80665,
+            "hydraulic_power_kw": null,
+            "electrical_power_kw": 7.5
+          }
+        ],
+        "time_windows": [
+          {
+            "name": "off_peak_night",
+            "start_hour": 0,
+            "end_hour": 6,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "standard_day",
+            "start_hour": 6,
+            "end_hour": 17,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "peak_evening",
+            "start_hour": 17,
+            "end_hour": 22,
+            "tariff_inr_per_kwh": 9.5,
+            "is_permitted": true
+          },
+          {
+            "name": "off_peak_late",
+            "start_hour": 22,
+            "end_hour": 24,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          }
+        ],
+        "grid_co2_kg_per_kwh": 0.8,
+        "fixed_baseline_hours_per_day": 3.0,
+        "max_total_station_hours_per_day": null,
+        "target_reserve_buffer_ratio": 0.1
+      },
+      "tank_assumptions": {
+        "tank_capacity_liters": 60000,
+        "initial_storage_liters": 30000.0,
+        "min_reserve_liters": 9000.0,
+        "enforce_reserve_floor": false
+      }
+    },
+    "Z4": {
+      "zone_id": "Z4",
+      "date_range": [
+        "2025-09-12",
+        "2025-12-30"
+      ],
+      "n_days": 110,
+      "scenarios": {
+        "fixed_baseline_on_forecast": {
+          "zone_id": "Z4",
+          "strategy": "fixed_baseline_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "fixed_baseline_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 2657973.39,
+          "total_pumped_liters": 3960000.0,
+          "total_delivered_liters": 2657973.39,
+          "total_runtime_hours": 330.0,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 25.0,
+          "total_energy_kwh": 1815.0,
+          "specific_energy_kwh_per_kl": 0.4583,
+          "total_electricity_cost_inr": 11797.5,
+          "total_co2_kg": 1452.0,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 1279526.61,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 109,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 44874.1389,
+          "min_storage_liters": 31155.28,
+          "tank_utilization_pct": 99.7203,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 2.3283064365386963e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "demand_responsive_on_forecast": {
+          "zone_id": "Z4",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "demand_responsive_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 2657973.39,
+          "total_pumped_liters": 2644211.011,
+          "total_delivered_liters": 2657973.39,
+          "total_runtime_hours": 220.3509,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 16.6933,
+          "total_energy_kwh": 1211.93,
+          "specific_energy_kwh_per_kl": 0.4583,
+          "total_electricity_cost_inr": 7877.5453,
+          "total_co2_kg": 969.544,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 9166.3394,
+          "min_storage_liters": 7158.281,
+          "tank_utilization_pct": 20.3696,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 6.548361852765083e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "oracle_benchmark_on_actuals": {
+          "zone_id": "Z4",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "oracle_actual",
+          "mode_label": "ORACLE_BENCHMARK_ONLY \u2014 Uses actual future demand; non-operational theoretical reference",
+          "is_theoretical_oracle": true,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 2658639.0,
+          "total_pumped_liters": 2644766.7,
+          "total_delivered_liters": 2658639.0,
+          "total_runtime_hours": 220.3972,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 16.6968,
+          "total_energy_kwh": 1212.1847,
+          "specific_energy_kwh_per_kl": 0.4583,
+          "total_electricity_cost_inr": 7879.2008,
+          "total_co2_kg": 969.7478,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 9166.9445,
+          "min_storage_liters": 7626.2,
+          "tank_utilization_pct": 20.371,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 1.1168594937771559e-09,
+          "is_feasible": true,
+          "constraint_violations": []
+        }
+      },
+      "responsive_vs_baseline": {
+        "pumped_liters": {
+          "absolute_delta": -1315788.989,
+          "percent_delta": -33.227
+        },
+        "energy_kwh": {
+          "absolute_delta": -603.07,
+          "percent_delta": -33.227
+        },
+        "electricity_cost_inr": {
+          "absolute_delta": -3919.9547,
+          "percent_delta": -33.227
+        },
+        "co2_kg": {
+          "absolute_delta": -482.456,
+          "percent_delta": -33.227
+        },
+        "overflow_liters": {
+          "absolute_delta": -1279526.61,
+          "percent_delta": -100.0
+        },
+        "shortage_liters": {
+          "absolute_delta": 0.0,
+          "percent_delta": null
+        }
+      },
+      "post_hoc_realized_demand_comparison": {
+        "evaluation_note": "Paired diagnostic replay ONLY \u2014 neither schedule saw future actual demand when generated. Energy, cost, and CO2 remain attributed to the original forecast-basis schedule; shortages, overflow, and reserve breaches reflect realized performance.",
+        "fixed_baseline_replay": {
+          "zone_id": "Z4",
+          "original_strategy": "fixed_baseline_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 2658639.0,
+          "scheduled_pumped_liters": 3960000.0,
+          "total_delivered_liters": 2658639.0,
+          "realized_shortage_liters": 0.0,
+          "realized_days_with_shortage": 0,
+          "realized_overflow_liters": 1278861.0,
+          "realized_days_with_overflow": 108,
+          "realized_days_below_reserve": 0,
+          "realized_avg_storage_liters": 44858.3545,
+          "realized_min_storage_liters": 29439.0,
+          "realized_demand_satisfaction_pct": 100.0,
+          "realized_demand_satisfaction_display": "100.00%",
+          "schedule_runtime_hours": 330.0,
+          "schedule_energy_kwh": 1815.0,
+          "schedule_electricity_cost_inr": 11797.5,
+          "schedule_co2_kg": 1452.0,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 0.0,
+          "is_feasible_realized": true,
+          "constraint_violations_realized": []
+        },
+        "demand_responsive_replay": {
+          "zone_id": "Z4",
+          "original_strategy": "demand_responsive_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 2658639.0,
+          "scheduled_pumped_liters": 2644211.011,
+          "total_delivered_liters": 2649906.638,
+          "realized_shortage_liters": 8732.362,
+          "realized_days_with_shortage": 9,
+          "realized_overflow_liters": 0.0,
+          "realized_days_with_overflow": 0,
+          "realized_days_below_reserve": 52,
+          "realized_avg_storage_liters": 10624.5978,
+          "realized_min_storage_liters": 0.0,
+          "realized_demand_satisfaction_pct": 99.67154766028783,
+          "realized_demand_satisfaction_display": "99.67%",
+          "schedule_runtime_hours": 220.3509,
+          "schedule_energy_kwh": 1211.93,
+          "schedule_electricity_cost_inr": 7877.5453,
+          "schedule_co2_kg": 969.544,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 9.695213520899415e-10,
+          "is_feasible_realized": false,
+          "constraint_violations_realized": [
+            "realized_unmet_demand=8732.36L across 9d",
+            "realized_days_below_reserve=52"
+          ]
+        },
+        "responsive_vs_baseline_realized": {
+          "delivered_liters": {
+            "absolute_delta": -8732.362,
+            "percent_delta": -0.3285
+          },
+          "shortage_liters": {
+            "absolute_delta": 8732.362,
+            "percent_delta": null
+          },
+          "overflow_liters": {
+            "absolute_delta": -1278861.0,
+            "percent_delta": -100.0
+          },
+          "days_below_reserve_delta": 52,
+          "schedule_energy_kwh": {
+            "absolute_delta": -603.07,
+            "percent_delta": -33.227
+          },
+          "schedule_electricity_cost_inr": {
+            "absolute_delta": -3919.9547,
+            "percent_delta": -33.227
+          },
+          "schedule_co2_kg": {
+            "absolute_delta": -482.456,
+            "percent_delta": -33.227
+          }
+        }
+      },
+      "pump_config": {
+        "pumps": [
+          {
+            "pump_id": "Z4_P1",
+            "capacity_lph": 12000.0,
+            "max_hours_per_day": 12.0,
+            "power_method": "rated_electrical_power",
+            "total_dynamic_head_m": null,
+            "pump_efficiency": null,
+            "rated_electrical_power_kw": 5.5,
+            "water_density_kg_m3": 1000.0,
+            "gravity_m_s2": 9.80665,
+            "hydraulic_power_kw": null,
+            "electrical_power_kw": 5.5
+          }
+        ],
+        "time_windows": [
+          {
+            "name": "off_peak_night",
+            "start_hour": 0,
+            "end_hour": 6,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "standard_day",
+            "start_hour": 6,
+            "end_hour": 17,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "peak_evening",
+            "start_hour": 17,
+            "end_hour": 22,
+            "tariff_inr_per_kwh": 9.5,
+            "is_permitted": true
+          },
+          {
+            "name": "off_peak_late",
+            "start_hour": 22,
+            "end_hour": 24,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          }
+        ],
+        "grid_co2_kg_per_kwh": 0.8,
+        "fixed_baseline_hours_per_day": 3.0,
+        "max_total_station_hours_per_day": null,
+        "target_reserve_buffer_ratio": 0.1
+      },
+      "tank_assumptions": {
+        "tank_capacity_liters": 45000,
+        "initial_storage_liters": 22500.0,
+        "min_reserve_liters": 6750.0,
+        "enforce_reserve_floor": false
+      }
+    },
+    "Z5": {
+      "zone_id": "Z5",
+      "date_range": [
+        "2025-09-12",
+        "2025-12-30"
+      ],
+      "n_days": 110,
+      "scenarios": {
+        "fixed_baseline_on_forecast": {
+          "zone_id": "Z5",
+          "strategy": "fixed_baseline_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "fixed_baseline_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 2231969.16,
+          "total_pumped_liters": 3300000.0,
+          "total_delivered_liters": 2231969.16,
+          "total_runtime_hours": 275.0,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 20.8333,
+          "total_energy_kwh": 1512.5,
+          "specific_energy_kwh_per_kl": 0.4583,
+          "total_electricity_cost_inr": 9831.25,
+          "total_co2_kg": 1210.0,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 1048030.84,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 109,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 39959.8781,
+          "min_storage_liters": 35586.59,
+          "tank_utilization_pct": 99.8997,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 4.656612873077393e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "demand_responsive_on_forecast": {
+          "zone_id": "Z5",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "forecast_driven",
+          "mode_label": "demand_responsive_heuristic on forecast_driven demand (heuristic, not claimed globally optimal)",
+          "is_theoretical_oracle": false,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 2231969.16,
+          "total_pumped_liters": 2220140.987,
+          "total_delivered_liters": 2231969.16,
+          "total_runtime_hours": 185.0117,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 14.016,
+          "total_energy_kwh": 1017.5646,
+          "specific_energy_kwh_per_kl": 0.4583,
+          "total_electricity_cost_inr": 6614.17,
+          "total_co2_kg": 814.0517,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 8029.0629,
+          "min_storage_liters": 6981.553,
+          "tank_utilization_pct": 20.0727,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 4.18367562815547e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        },
+        "oracle_benchmark_on_actuals": {
+          "zone_id": "Z5",
+          "strategy": "demand_responsive_heuristic",
+          "data_mode": "oracle_actual",
+          "mode_label": "ORACLE_BENCHMARK_ONLY \u2014 Uses actual future demand; non-operational theoretical reference",
+          "is_theoretical_oracle": true,
+          "is_globally_optimal": false,
+          "power_methods_used": [
+            "rated_electrical_power"
+          ],
+          "simulation_days": 110,
+          "total_demand_liters": 2274102.0,
+          "total_pumped_liters": 2262352.7,
+          "total_delivered_liters": 2274102.0,
+          "total_runtime_hours": 188.5294,
+          "max_available_station_hours": 1320.0,
+          "pump_utilization_pct": 14.2825,
+          "total_energy_kwh": 1036.9117,
+          "specific_energy_kwh_per_kl": 0.4583,
+          "total_electricity_cost_inr": 6739.9258,
+          "total_co2_kg": 829.5293,
+          "total_shortage_liters": 0.0,
+          "total_overflow_liters": 0.0,
+          "days_below_reserve": 0,
+          "days_with_shortage": 0,
+          "days_with_overflow": 0,
+          "capacity_limited_days": 0,
+          "avg_storage_liters": 8067.3655,
+          "min_storage_liters": 6431.1,
+          "tank_utilization_pct": 20.1684,
+          "demand_satisfaction_pct": 100.0,
+          "demand_satisfaction_display": "100.00%",
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 1.8553691916167736e-10,
+          "is_feasible": true,
+          "constraint_violations": []
+        }
+      },
+      "responsive_vs_baseline": {
+        "pumped_liters": {
+          "absolute_delta": -1079859.013,
+          "percent_delta": -32.723
+        },
+        "energy_kwh": {
+          "absolute_delta": -494.9354,
+          "percent_delta": -32.723
+        },
+        "electricity_cost_inr": {
+          "absolute_delta": -3217.08,
+          "percent_delta": -32.723
+        },
+        "co2_kg": {
+          "absolute_delta": -395.9483,
+          "percent_delta": -32.723
+        },
+        "overflow_liters": {
+          "absolute_delta": -1048030.84,
+          "percent_delta": -100.0
+        },
+        "shortage_liters": {
+          "absolute_delta": 0.0,
+          "percent_delta": null
+        }
+      },
+      "post_hoc_realized_demand_comparison": {
+        "evaluation_note": "Paired diagnostic replay ONLY \u2014 neither schedule saw future actual demand when generated. Energy, cost, and CO2 remain attributed to the original forecast-basis schedule; shortages, overflow, and reserve breaches reflect realized performance.",
+        "fixed_baseline_replay": {
+          "zone_id": "Z5",
+          "original_strategy": "fixed_baseline_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 2274102.0,
+          "scheduled_pumped_liters": 3300000.0,
+          "total_delivered_liters": 2274102.0,
+          "realized_shortage_liters": 0.0,
+          "realized_days_with_shortage": 0,
+          "realized_overflow_liters": 1005898.0,
+          "realized_days_with_overflow": 107,
+          "realized_days_below_reserve": 0,
+          "realized_avg_storage_liters": 39713.5545,
+          "realized_min_storage_liters": 27296.0,
+          "realized_demand_satisfaction_pct": 100.0,
+          "realized_demand_satisfaction_display": "100.00%",
+          "schedule_runtime_hours": 275.0,
+          "schedule_energy_kwh": 1512.5,
+          "schedule_electricity_cost_inr": 9831.25,
+          "schedule_co2_kg": 1210.0,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 0.0,
+          "is_feasible_realized": true,
+          "constraint_violations_realized": []
+        },
+        "demand_responsive_replay": {
+          "zone_id": "Z5",
+          "original_strategy": "demand_responsive_heuristic",
+          "original_data_mode": "forecast_driven",
+          "evaluation_type": "POST_HOC_REALIZED_DEMAND_REPLAY",
+          "metrics_attribution": "Energy, cost, CO2, runtime, and pumped volume belong to the ORIGINAL forecast-basis schedule; realized delivered water, unmet demand, overflow, and reserve breaches come from replaying those fixed inflows against actual demand.",
+          "n_days": 110,
+          "total_actual_demand_liters": 2274102.0,
+          "scheduled_pumped_liters": 2220140.987,
+          "total_delivered_liters": 2204524.466,
+          "realized_shortage_liters": 69577.534,
+          "realized_days_with_shortage": 37,
+          "realized_overflow_liters": 0.0,
+          "realized_days_with_overflow": 0,
+          "realized_days_below_reserve": 56,
+          "realized_avg_storage_liters": 12392.3262,
+          "realized_min_storage_liters": 0.0,
+          "realized_demand_satisfaction_pct": 96.94043917115415,
+          "realized_demand_satisfaction_display": "96.94%",
+          "schedule_runtime_hours": 185.0117,
+          "schedule_energy_kwh": 1017.5646,
+          "schedule_electricity_cost_inr": 6614.17,
+          "schedule_co2_kg": 814.0517,
+          "max_daily_mass_balance_error_liters": 0.0,
+          "cumulative_mass_balance_error_liters": 1.964508555829525e-10,
+          "is_feasible_realized": false,
+          "constraint_violations_realized": [
+            "realized_unmet_demand=69577.53L across 37d",
+            "realized_days_below_reserve=56"
+          ]
+        },
+        "responsive_vs_baseline_realized": {
+          "delivered_liters": {
+            "absolute_delta": -69577.534,
+            "percent_delta": -3.0596
+          },
+          "shortage_liters": {
+            "absolute_delta": 69577.534,
+            "percent_delta": null
+          },
+          "overflow_liters": {
+            "absolute_delta": -1005898.0,
+            "percent_delta": -100.0
+          },
+          "days_below_reserve_delta": 56,
+          "schedule_energy_kwh": {
+            "absolute_delta": -494.9354,
+            "percent_delta": -32.723
+          },
+          "schedule_electricity_cost_inr": {
+            "absolute_delta": -3217.08,
+            "percent_delta": -32.723
+          },
+          "schedule_co2_kg": {
+            "absolute_delta": -395.9483,
+            "percent_delta": -32.723
+          }
+        }
+      },
+      "pump_config": {
+        "pumps": [
+          {
+            "pump_id": "Z5_P1",
+            "capacity_lph": 12000.0,
+            "max_hours_per_day": 12.0,
+            "power_method": "rated_electrical_power",
+            "total_dynamic_head_m": null,
+            "pump_efficiency": null,
+            "rated_electrical_power_kw": 5.5,
+            "water_density_kg_m3": 1000.0,
+            "gravity_m_s2": 9.80665,
+            "hydraulic_power_kw": null,
+            "electrical_power_kw": 5.5
+          }
+        ],
+        "time_windows": [
+          {
+            "name": "off_peak_night",
+            "start_hour": 0,
+            "end_hour": 6,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "standard_day",
+            "start_hour": 6,
+            "end_hour": 17,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          },
+          {
+            "name": "peak_evening",
+            "start_hour": 17,
+            "end_hour": 22,
+            "tariff_inr_per_kwh": 9.5,
+            "is_permitted": true
+          },
+          {
+            "name": "off_peak_late",
+            "start_hour": 22,
+            "end_hour": 24,
+            "tariff_inr_per_kwh": 6.5,
+            "is_permitted": true
+          }
+        ],
+        "grid_co2_kg_per_kwh": 0.8,
+        "fixed_baseline_hours_per_day": 2.5,
+        "max_total_station_hours_per_day": null,
+        "target_reserve_buffer_ratio": 0.1
+      },
+      "tank_assumptions": {
+        "tank_capacity_liters": 40000,
+        "initial_storage_liters": 20000.0,
+        "min_reserve_liters": 6000.0,
+        "enforce_reserve_floor": false
+      }
+    }
+  }
+}

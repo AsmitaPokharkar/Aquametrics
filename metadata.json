@@ -1,0 +1,5 @@
+{
+  "name": "AI-Based Water Demand Forecasting for Campus Operations",
+  "description": "Interactive campus water demand forecasting dashboard, LSTM evaluation metrics, and demand-based pumping energy & CO2 savings simulator migrated from the Hostel A Jupyter notebook.",
+  "requestFramePermissions": []
+}

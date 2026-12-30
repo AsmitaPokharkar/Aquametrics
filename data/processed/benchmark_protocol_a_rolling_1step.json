@@ -1,0 +1,597 @@
+{
+  "protocol": "rolling_one_step_ahead",
+  "description": "Each target date is predicted using observations strictly prior to that date. Actual values enter history only after becoming available.",
+  "model_execution_status": {
+    "naive_lag_1": "EXECUTED_STDLIB",
+    "seasonal_naive_lag_7": "EXECUTED_STDLIB",
+    "train_mean": "EXECUTED_STDLIB",
+    "ridge_linear_stdlib": "EXECUTED_STDLIB",
+    "sklearn_linear_regression": "PENDING_LOCAL_EXECUTION (scikit-learn not installed)",
+    "random_forest_sklearn": "PENDING_LOCAL_EXECUTION (scikit-learn not installed)",
+    "xgboost_regressor": "PENDING_LOCAL_EXECUTION (xgboost not installed)",
+    "preserved_lstm_retrained_20d": "PENDING_LOCAL_EXECUTION (tensorflow not installed; original 13d results archived separately)"
+  },
+  "datasets": {
+    "baseline_100d": {
+      "data_origin": "original_notebook_synthetic",
+      "split_dates": {
+        "train": [
+          "2026-01-01",
+          "2026-03-21",
+          80
+        ],
+        "val": [],
+        "test": [
+          "2026-03-22",
+          "2026-04-10",
+          20
+        ]
+      },
+      "excluded_columns": [
+        "is_rainy_lag_1",
+        "rainfall_lag_1"
+      ],
+      "full_test_20d": {
+        "protocol": "rolling_one_step_ahead",
+        "eval_start": "2026-03-22",
+        "eval_end": "2026-04-10",
+        "n_dates": 20,
+        "metrics": {
+          "naive_lag_1": {
+            "n": 20,
+            "actual_mean_liters": 51287.6,
+            "actual_std_liters": 4004.13,
+            "mae_liters": 4425.4,
+            "rmse_liters": 5641.28,
+            "r2": -0.9849,
+            "mape_percent": 8.89,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 8.61,
+            "mae_pct_of_mean": 8.63,
+            "mae_improvement_vs_naive_lag1_pct": 0.0
+          },
+          "seasonal_naive_lag_7": {
+            "n": 20,
+            "actual_mean_liters": 51287.6,
+            "actual_std_liters": 4004.13,
+            "mae_liters": 4604.4,
+            "rmse_liters": 5615.32,
+            "r2": -0.9667,
+            "mape_percent": 9.36,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 9.12,
+            "mae_pct_of_mean": 8.98,
+            "mae_improvement_vs_naive_lag1_pct": -4.04
+          },
+          "train_mean": {
+            "n": 20,
+            "actual_mean_liters": 51287.6,
+            "actual_std_liters": 4004.13,
+            "mae_liters": 6444.82,
+            "rmse_liters": 7372.71,
+            "r2": -2.3903,
+            "mape_percent": 12.1,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 13.09,
+            "mae_pct_of_mean": 12.57,
+            "mae_improvement_vs_naive_lag1_pct": -45.63
+          },
+          "ridge_linear_stdlib": {
+            "n": 20,
+            "actual_mean_liters": 51287.6,
+            "actual_std_liters": 4004.13,
+            "mae_liters": 5004.64,
+            "rmse_liters": 5745.12,
+            "r2": -1.0587,
+            "mape_percent": 9.99,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 9.4,
+            "mae_pct_of_mean": 9.76,
+            "mae_improvement_vs_naive_lag1_pct": -13.09
+          }
+        }
+      },
+      "original_13d_subset": {
+        "protocol": "rolling_one_step_ahead",
+        "eval_start": "2026-03-29",
+        "eval_end": "2026-04-10",
+        "n_dates": 13,
+        "metrics": {
+          "naive_lag_1": {
+            "n": 13,
+            "actual_mean_liters": 52335.31,
+            "actual_std_liters": 2752.32,
+            "mae_liters": 3319.0,
+            "rmse_liters": 3818.88,
+            "r2": -0.9252,
+            "mape_percent": 6.36,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 6.37,
+            "mae_pct_of_mean": 6.34,
+            "mae_improvement_vs_naive_lag1_pct": 0.0
+          },
+          "seasonal_naive_lag_7": {
+            "n": 13,
+            "actual_mean_liters": 52335.31,
+            "actual_std_liters": 2752.32,
+            "mae_liters": 3562.15,
+            "rmse_liters": 4095.57,
+            "r2": -1.2143,
+            "mape_percent": 6.86,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 7.04,
+            "mae_pct_of_mean": 6.81,
+            "mae_improvement_vs_naive_lag1_pct": -7.33
+          },
+          "train_mean": {
+            "n": 13,
+            "actual_mean_liters": 52335.31,
+            "actual_std_liters": 2752.32,
+            "mae_liters": 7238.33,
+            "rmse_liters": 7743.95,
+            "r2": -6.9164,
+            "mape_percent": 13.59,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 14.71,
+            "mae_pct_of_mean": 13.83,
+            "mae_improvement_vs_naive_lag1_pct": -118.09
+          },
+          "ridge_linear_stdlib": {
+            "n": 13,
+            "actual_mean_liters": 52335.31,
+            "actual_std_liters": 2752.32,
+            "mae_liters": 5001.19,
+            "rmse_liters": 5738.01,
+            "r2": -3.3463,
+            "mape_percent": 9.63,
+            "mape_excluded_zero_count": 0,
+            "smape_percent": 9.05,
+            "mae_pct_of_mean": 9.56,
+            "mae_improvement_vs_naive_lag1_pct": -50.68
+          }
+        }
+      },
+      "note": "Original notebook LSTM executed metrics (MAE 2448.86 L, RMSE 3325.40 L, R2 -0.4598) belong exclusively to original_13d_subset (2026-03-29..2026-04-10) and are archived in docs/MODEL_RESULTS_ORIGINAL.md."
+    },
+    "synthetic_2y_5zones": {
+      "data_origin": "upgraded_synthetic_v2",
+      "disclaimer": "SYNTHETIC DATA \u2014 NOT REAL-WORLD CAMPUS MEASUREMENTS",
+      "pooled_all_zones_test": {
+        "naive_lag_1": {
+          "n": 550,
+          "actual_mean_liters": 32358.75,
+          "actual_std_liters": 13035.58,
+          "mae_liters": 4740.33,
+          "rmse_liters": 8868.69,
+          "r2": 0.5371,
+          "mape_percent": 28.27,
+          "mape_excluded_zero_count": 0,
+          "smape_percent": 19.25,
+          "mae_pct_of_mean": 14.65,
+          "mae_improvement_vs_naive_lag1_pct": 0.0
+        },
+        "seasonal_naive_lag_7": {
+          "n": 550,
+          "actual_mean_liters": 32358.75,
+          "actual_std_liters": 13035.58,
+          "mae_liters": 3511.7,
+          "rmse_liters": 6473.9,
+          "r2": 0.7534,
+          "mape_percent": 18.02,
+          "mape_excluded_zero_count": 0,
+          "smape_percent": 13.99,
+          "mae_pct_of_mean": 10.85,
+          "mae_improvement_vs_naive_lag1_pct": 25.92
+        },
+        "train_mean": {
+          "n": 550,
+          "actual_mean_liters": 32358.75,
+          "actual_std_liters": 13035.58,
+          "mae_liters": 5406.22,
+          "rmse_liters": 7849.92,
+          "r2": 0.6374,
+          "mape_percent": 33.6,
+          "mape_excluded_zero_count": 0,
+          "smape_percent": 20.81,
+          "mae_pct_of_mean": 16.71,
+          "mae_improvement_vs_naive_lag1_pct": -14.05
+        },
+        "ridge_linear_stdlib": {
+          "n": 550,
+          "actual_mean_liters": 32358.75,
+          "actual_std_liters": 13035.58,
+          "mae_liters": 1972.19,
+          "rmse_liters": 3704.7,
+          "r2": 0.9192,
+          "mape_percent": 11.35,
+          "mape_excluded_zero_count": 0,
+          "smape_percent": 9.85,
+          "mae_pct_of_mean": 6.09,
+          "mae_improvement_vs_naive_lag1_pct": 58.4
+        }
+      },
+      "by_zone": {
+        "Z1": {
+          "split_dates": {
+            "train": [
+              "2024-01-01",
+              "2025-05-24",
+              510
+            ],
+            "val": [
+              "2025-05-25",
+              "2025-09-11",
+              110
+            ],
+            "test": [
+              "2025-09-12",
+              "2025-12-30",
+              110
+            ]
+          },
+          "eval_start": "2025-09-12",
+          "eval_end": "2025-12-30",
+          "n_dates": 110,
+          "metrics": {
+            "naive_lag_1": {
+              "n": 110,
+              "actual_mean_liters": 47807.52,
+              "actual_std_liters": 7432.05,
+              "mae_liters": 4219.51,
+              "rmse_liters": 7680.58,
+              "r2": -0.068,
+              "mape_percent": 9.03,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 8.72,
+              "mae_pct_of_mean": 8.83,
+              "mae_improvement_vs_naive_lag1_pct": 0.0
+            },
+            "seasonal_naive_lag_7": {
+              "n": 110,
+              "actual_mean_liters": 47807.52,
+              "actual_std_liters": 7432.05,
+              "mae_liters": 4438.12,
+              "rmse_liters": 8153.01,
+              "r2": -0.2034,
+              "mape_percent": 9.76,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 9.13,
+              "mae_pct_of_mean": 9.28,
+              "mae_improvement_vs_naive_lag1_pct": -5.18
+            },
+            "train_mean": {
+              "n": 110,
+              "actual_mean_liters": 47807.52,
+              "actual_std_liters": 7432.05,
+              "mae_liters": 4524.16,
+              "rmse_liters": 7465.71,
+              "r2": -0.0091,
+              "mape_percent": 10.49,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 9.67,
+              "mae_pct_of_mean": 9.46,
+              "mae_improvement_vs_naive_lag1_pct": -7.22
+            },
+            "ridge_linear_stdlib": {
+              "n": 110,
+              "actual_mean_liters": 47807.52,
+              "actual_std_liters": 7432.05,
+              "mae_liters": 2276.17,
+              "rmse_liters": 4814.66,
+              "r2": 0.5803,
+              "mape_percent": 4.47,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 4.59,
+              "mae_pct_of_mean": 4.76,
+              "mae_improvement_vs_naive_lag1_pct": 46.06
+            }
+          }
+        },
+        "Z2": {
+          "split_dates": {
+            "train": [
+              "2024-01-01",
+              "2025-05-24",
+              510
+            ],
+            "val": [
+              "2025-05-25",
+              "2025-09-11",
+              110
+            ],
+            "test": [
+              "2025-09-12",
+              "2025-12-30",
+              110
+            ]
+          },
+          "eval_start": "2025-09-12",
+          "eval_end": "2025-12-30",
+          "n_dates": 110,
+          "metrics": {
+            "naive_lag_1": {
+              "n": 110,
+              "actual_mean_liters": 41346.56,
+              "actual_std_liters": 5432.18,
+              "mae_liters": 3146.55,
+              "rmse_liters": 4845.29,
+              "r2": 0.2044,
+              "mape_percent": 7.97,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 7.77,
+              "mae_pct_of_mean": 7.61,
+              "mae_improvement_vs_naive_lag1_pct": 0.0
+            },
+            "seasonal_naive_lag_7": {
+              "n": 110,
+              "actual_mean_liters": 41346.56,
+              "actual_std_liters": 5432.18,
+              "mae_liters": 3548.46,
+              "rmse_liters": 5597.04,
+              "r2": -0.0616,
+              "mape_percent": 9.08,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 8.59,
+              "mae_pct_of_mean": 8.58,
+              "mae_improvement_vs_naive_lag1_pct": -12.77
+            },
+            "train_mean": {
+              "n": 110,
+              "actual_mean_liters": 41346.56,
+              "actual_std_liters": 5432.18,
+              "mae_liters": 3701.81,
+              "rmse_liters": 5434.59,
+              "r2": -0.0009,
+              "mape_percent": 9.86,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 9.23,
+              "mae_pct_of_mean": 8.95,
+              "mae_improvement_vs_naive_lag1_pct": -17.65
+            },
+            "ridge_linear_stdlib": {
+              "n": 110,
+              "actual_mean_liters": 41346.56,
+              "actual_std_liters": 5432.18,
+              "mae_liters": 1580.49,
+              "rmse_liters": 2907.53,
+              "r2": 0.7135,
+              "mape_percent": 3.68,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 3.83,
+              "mae_pct_of_mean": 3.82,
+              "mae_improvement_vs_naive_lag1_pct": 49.77
+            }
+          }
+        },
+        "Z3": {
+          "split_dates": {
+            "train": [
+              "2024-01-01",
+              "2025-05-24",
+              510
+            ],
+            "val": [
+              "2025-05-25",
+              "2025-09-11",
+              110
+            ],
+            "test": [
+              "2025-09-12",
+              "2025-12-30",
+              110
+            ]
+          },
+          "eval_start": "2025-09-12",
+          "eval_end": "2025-12-30",
+          "n_dates": 110,
+          "metrics": {
+            "naive_lag_1": {
+              "n": 110,
+              "actual_mean_liters": 27796.55,
+              "actual_std_liters": 12895.0,
+              "mae_liters": 9327.95,
+              "rmse_liters": 15170.85,
+              "r2": -0.3841,
+              "mape_percent": 71.47,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 41.82,
+              "mae_pct_of_mean": 33.56,
+              "mae_improvement_vs_naive_lag1_pct": 0.0
+            },
+            "seasonal_naive_lag_7": {
+              "n": 110,
+              "actual_mean_liters": 27796.55,
+              "actual_std_liters": 12895.0,
+              "mae_liters": 2912.72,
+              "rmse_liters": 6009.26,
+              "r2": 0.7828,
+              "mape_percent": 20.02,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 13.47,
+              "mae_pct_of_mean": 10.48,
+              "mae_improvement_vs_naive_lag1_pct": 68.77
+            },
+            "train_mean": {
+              "n": 110,
+              "actual_mean_liters": 27796.55,
+              "actual_std_liters": 12895.0,
+              "mae_liters": 11803.84,
+              "rmse_liters": 12923.07,
+              "r2": -0.0044,
+              "mape_percent": 88.43,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 49.31,
+              "mae_pct_of_mean": 42.47,
+              "mae_improvement_vs_naive_lag1_pct": -26.54
+            },
+            "ridge_linear_stdlib": {
+              "n": 110,
+              "actual_mean_liters": 27796.55,
+              "actual_std_liters": 12895.0,
+              "mae_liters": 1676.33,
+              "rmse_liters": 2183.27,
+              "r2": 0.9713,
+              "mape_percent": 10.3,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 14.76,
+              "mae_pct_of_mean": 6.03,
+              "mae_improvement_vs_naive_lag1_pct": 82.03
+            }
+          }
+        },
+        "Z4": {
+          "split_dates": {
+            "train": [
+              "2024-01-01",
+              "2025-05-24",
+              510
+            ],
+            "val": [
+              "2025-05-25",
+              "2025-09-11",
+              110
+            ],
+            "test": [
+              "2025-09-12",
+              "2025-12-30",
+              110
+            ]
+          },
+          "eval_start": "2025-09-12",
+          "eval_end": "2025-12-30",
+          "n_dates": 110,
+          "metrics": {
+            "naive_lag_1": {
+              "n": 110,
+              "actual_mean_liters": 24169.45,
+              "actual_std_liters": 4912.18,
+              "mae_liters": 3622.34,
+              "rmse_liters": 5508.52,
+              "r2": -0.2575,
+              "mape_percent": 18.9,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 16.93,
+              "mae_pct_of_mean": 14.99,
+              "mae_improvement_vs_naive_lag1_pct": 0.0
+            },
+            "seasonal_naive_lag_7": {
+              "n": 110,
+              "actual_mean_liters": 24169.45,
+              "actual_std_liters": 4912.18,
+              "mae_liters": 2495.52,
+              "rmse_liters": 4447.84,
+              "r2": 0.1801,
+              "mape_percent": 13.82,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 11.78,
+              "mae_pct_of_mean": 10.33,
+              "mae_improvement_vs_naive_lag1_pct": 31.11
+            },
+            "train_mean": {
+              "n": 110,
+              "actual_mean_liters": 24169.45,
+              "actual_std_liters": 4912.18,
+              "mae_liters": 3997.29,
+              "rmse_liters": 5018.07,
+              "r2": -0.0436,
+              "mape_percent": 21.5,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 17.62,
+              "mae_pct_of_mean": 16.54,
+              "mae_improvement_vs_naive_lag1_pct": -10.35
+            },
+            "ridge_linear_stdlib": {
+              "n": 110,
+              "actual_mean_liters": 24169.45,
+              "actual_std_liters": 4912.18,
+              "mae_liters": 1112.44,
+              "rmse_liters": 2168.26,
+              "r2": 0.8052,
+              "mape_percent": 6.45,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 5.75,
+              "mae_pct_of_mean": 4.6,
+              "mae_improvement_vs_naive_lag1_pct": 69.29
+            }
+          }
+        },
+        "Z5": {
+          "split_dates": {
+            "train": [
+              "2024-01-01",
+              "2025-05-24",
+              510
+            ],
+            "val": [
+              "2025-05-25",
+              "2025-09-11",
+              110
+            ],
+            "test": [
+              "2025-09-12",
+              "2025-12-30",
+              110
+            ]
+          },
+          "eval_start": "2025-09-12",
+          "eval_end": "2025-12-30",
+          "n_dates": 110,
+          "metrics": {
+            "naive_lag_1": {
+              "n": 110,
+              "actual_mean_liters": 20673.65,
+              "actual_std_liters": 5532.81,
+              "mae_liters": 3385.33,
+              "rmse_liters": 7092.4,
+              "r2": -0.6432,
+              "mape_percent": 34.01,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 20.98,
+              "mae_pct_of_mean": 16.38,
+              "mae_improvement_vs_naive_lag1_pct": 0.0
+            },
+            "seasonal_naive_lag_7": {
+              "n": 110,
+              "actual_mean_liters": 20673.65,
+              "actual_std_liters": 5532.81,
+              "mae_liters": 4163.69,
+              "rmse_liters": 7474.24,
+              "r2": -0.8249,
+              "mape_percent": 37.4,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 26.96,
+              "mae_pct_of_mean": 20.14,
+              "mae_improvement_vs_naive_lag1_pct": -22.99
+            },
+            "train_mean": {
+              "n": 110,
+              "actual_mean_liters": 20673.65,
+              "actual_std_liters": 5532.81,
+              "mae_liters": 3004.01,
+              "rmse_liters": 5536.05,
+              "r2": -0.0012,
+              "mape_percent": 37.71,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 18.24,
+              "mae_pct_of_mean": 14.53,
+              "mae_improvement_vs_naive_lag1_pct": 11.26
+            },
+            "ridge_linear_stdlib": {
+              "n": 110,
+              "actual_mean_liters": 20673.65,
+              "actual_std_liters": 5532.81,
+              "mae_liters": 3215.52,
+              "rmse_liters": 5246.07,
+              "r2": 0.101,
+              "mape_percent": 31.86,
+              "mape_excluded_zero_count": 0,
+              "smape_percent": 20.34,
+              "mae_pct_of_mean": 15.55,
+              "mae_improvement_vs_naive_lag1_pct": 5.02
+            }
+          }
+        }
+      }
+    }
+  }
+}

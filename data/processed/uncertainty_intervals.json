@@ -1,0 +1,1132 @@
+{
+  "method": "split_conformal_empirical_residual_quantile",
+  "quantile_rank_formula": "rank = ceil((n_cal + 1) * nominal_coverage); finite only when rank <= n_cal",
+  "minimum_n_cal_requirements": {
+    "80_percent": 4,
+    "95_percent": 19
+  },
+  "model_calibrated": "ridge_linear_stdlib",
+  "calibration_policy": "Validation residuals ONLY \u2014 test residuals are never used to calibrate interval widths.",
+  "sqlite_interval_note": "SQLite fact_forecast.lower_80_liters / upper_80_liters store Protocol A (rolling 1-step) 80% validation-calibrated intervals for synthetic_2y_5zones ridge_linear_stdlib only. Protocol B intervals are stored strictly in JSON; original_test_13d rows remain NULL/untouched.",
+  "synthetic_2y_5zones": {
+    "protocol_a_rolling_one_step": {
+      "Z1": {
+        "protocol": "rolling_one_step_ahead",
+        "calibration_split": "validation",
+        "n_calibration": 110,
+        "n_test_eval": 110,
+        "interval_80": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.7909,
+          "covered_count": 87,
+          "n_eval": 110,
+          "half_width_liters": 2909.45,
+          "avg_interval_width_liters": 5818.89,
+          "validation_empirical_coverage": 0.8091
+        },
+        "interval_95": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.9818,
+          "covered_count": 108,
+          "n_eval": 110,
+          "half_width_liters": 5539.97,
+          "avg_interval_width_liters": 11079.95,
+          "validation_empirical_coverage": 0.9636
+        }
+      },
+      "Z2": {
+        "protocol": "rolling_one_step_ahead",
+        "calibration_split": "validation",
+        "n_calibration": 110,
+        "n_test_eval": 110,
+        "interval_80": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.8636,
+          "covered_count": 95,
+          "n_eval": 110,
+          "half_width_liters": 2781.4,
+          "avg_interval_width_liters": 5562.8,
+          "validation_empirical_coverage": 0.8091
+        },
+        "interval_95": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.9727,
+          "covered_count": 107,
+          "n_eval": 110,
+          "half_width_liters": 4593.93,
+          "avg_interval_width_liters": 9187.86,
+          "validation_empirical_coverage": 0.9636
+        }
+      },
+      "Z3": {
+        "protocol": "rolling_one_step_ahead",
+        "calibration_split": "validation",
+        "n_calibration": 110,
+        "n_test_eval": 110,
+        "interval_80": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9273,
+          "covered_count": 102,
+          "n_eval": 110,
+          "half_width_liters": 3885.59,
+          "avg_interval_width_liters": 7586.92,
+          "validation_empirical_coverage": 0.8091
+        },
+        "interval_95": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.9818,
+          "covered_count": 108,
+          "n_eval": 110,
+          "half_width_liters": 5863.0,
+          "avg_interval_width_liters": 11433.88,
+          "validation_empirical_coverage": 0.9636
+        }
+      },
+      "Z4": {
+        "protocol": "rolling_one_step_ahead",
+        "calibration_split": "validation",
+        "n_calibration": 110,
+        "n_test_eval": 110,
+        "interval_80": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.7909,
+          "covered_count": 87,
+          "n_eval": 110,
+          "half_width_liters": 1560.29,
+          "avg_interval_width_liters": 3120.57,
+          "validation_empirical_coverage": 0.8091
+        },
+        "interval_95": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.9273,
+          "covered_count": 102,
+          "n_eval": 110,
+          "half_width_liters": 2207.2,
+          "avg_interval_width_liters": 4414.4,
+          "validation_empirical_coverage": 0.9636
+        }
+      },
+      "Z5": {
+        "protocol": "rolling_one_step_ahead",
+        "calibration_split": "validation",
+        "n_calibration": 110,
+        "n_test_eval": 110,
+        "interval_80": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.8,
+          "empirical_coverage": 0.9182,
+          "covered_count": 101,
+          "n_eval": 110,
+          "half_width_liters": 10471.89,
+          "avg_interval_width_liters": 20933.63,
+          "validation_empirical_coverage": 0.8091
+        },
+        "interval_95": {
+          "status": "VALID_CONFORMAL",
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.9636,
+          "covered_count": 106,
+          "n_eval": 110,
+          "half_width_liters": 13483.03,
+          "avg_interval_width_liters": 26863.97,
+          "validation_empirical_coverage": 0.9636
+        }
+      }
+    },
+    "protocol_b_fixed_origin_multi_step": {
+      "Z1": {
+        "protocol": "fixed_origin_recursive_multi_step",
+        "calibration_split": "validation_non_overlapping_weekly_origins",
+        "horizons": {
+          "h1": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8667,
+              "covered_count": 13,
+              "n_eval": 15,
+              "half_width_liters": 2924.84,
+              "avg_interval_width_liters": 5849.69,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h2": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8667,
+              "covered_count": 13,
+              "n_eval": 15,
+              "half_width_liters": 2384.79,
+              "avg_interval_width_liters": 4769.58,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h3": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8667,
+              "covered_count": 13,
+              "n_eval": 15,
+              "half_width_liters": 4322.27,
+              "avg_interval_width_liters": 8644.54,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h4": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 3815.51,
+              "avg_interval_width_liters": 7631.03,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h5": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8,
+              "covered_count": 12,
+              "n_eval": 15,
+              "half_width_liters": 3825.98,
+              "avg_interval_width_liters": 7651.97,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h6": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 4697.13,
+              "avg_interval_width_liters": 9394.26,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h7": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.6667,
+              "covered_count": 10,
+              "n_eval": 15,
+              "half_width_liters": 2599.01,
+              "avg_interval_width_liters": 5198.03,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          }
+        }
+      },
+      "Z2": {
+        "protocol": "fixed_origin_recursive_multi_step",
+        "calibration_split": "validation_non_overlapping_weekly_origins",
+        "horizons": {
+          "h1": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 2743.11,
+              "avg_interval_width_liters": 5486.23,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h2": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8,
+              "covered_count": 12,
+              "n_eval": 15,
+              "half_width_liters": 3445.84,
+              "avg_interval_width_liters": 6891.67,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h3": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.7333,
+              "covered_count": 11,
+              "n_eval": 15,
+              "half_width_liters": 2484.6,
+              "avg_interval_width_liters": 4969.2,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h4": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 3164.43,
+              "avg_interval_width_liters": 6328.87,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h5": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 3098.73,
+              "avg_interval_width_liters": 6197.45,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h6": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.7333,
+              "covered_count": 11,
+              "n_eval": 15,
+              "half_width_liters": 4097.59,
+              "avg_interval_width_liters": 8195.18,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h7": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 5965.77,
+              "avg_interval_width_liters": 11931.55,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          }
+        }
+      },
+      "Z3": {
+        "protocol": "fixed_origin_recursive_multi_step",
+        "calibration_split": "validation_non_overlapping_weekly_origins",
+        "horizons": {
+          "h1": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 5745.0,
+              "avg_interval_width_liters": 11490.0,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h2": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 4015.08,
+              "avg_interval_width_liters": 7494.82,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h3": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 3102.51,
+              "avg_interval_width_liters": 5998.18,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h4": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 3588.88,
+              "avg_interval_width_liters": 7177.76,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h5": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.7333,
+              "covered_count": 11,
+              "n_eval": 15,
+              "half_width_liters": 3165.12,
+              "avg_interval_width_liters": 6330.25,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h6": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 3483.23,
+              "avg_interval_width_liters": 6966.47,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h7": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 5958.0,
+              "avg_interval_width_liters": 11518.8,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          }
+        }
+      },
+      "Z4": {
+        "protocol": "fixed_origin_recursive_multi_step",
+        "calibration_split": "validation_non_overlapping_weekly_origins",
+        "horizons": {
+          "h1": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 1868.63,
+              "avg_interval_width_liters": 3737.27,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h2": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 1997.71,
+              "avg_interval_width_liters": 3995.43,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h3": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 1999.43,
+              "avg_interval_width_liters": 3998.85,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h4": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8,
+              "covered_count": 12,
+              "n_eval": 15,
+              "half_width_liters": 1525.7,
+              "avg_interval_width_liters": 3051.41,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h5": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8,
+              "covered_count": 12,
+              "n_eval": 15,
+              "half_width_liters": 1097.13,
+              "avg_interval_width_liters": 2194.26,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h6": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.7333,
+              "covered_count": 11,
+              "n_eval": 15,
+              "half_width_liters": 1541.44,
+              "avg_interval_width_liters": 3082.87,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h7": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8,
+              "covered_count": 12,
+              "n_eval": 15,
+              "half_width_liters": 2008.43,
+              "avg_interval_width_liters": 4016.85,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          }
+        }
+      },
+      "Z5": {
+        "protocol": "fixed_origin_recursive_multi_step",
+        "calibration_split": "validation_non_overlapping_weekly_origins",
+        "horizons": {
+          "h1": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 9037.5,
+              "avg_interval_width_liters": 18075.01,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h2": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 11249.16,
+              "avg_interval_width_liters": 22345.36,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h3": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.9333,
+              "covered_count": 14,
+              "n_eval": 15,
+              "half_width_liters": 12910.07,
+              "avg_interval_width_liters": 25560.18,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h4": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 12473.63,
+              "avg_interval_width_liters": 24920.18,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h5": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 1.0,
+              "covered_count": 15,
+              "n_eval": 15,
+              "half_width_liters": 12181.38,
+              "avg_interval_width_liters": 24362.75,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h6": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8667,
+              "covered_count": 13,
+              "n_eval": 15,
+              "half_width_liters": 11328.48,
+              "avg_interval_width_liters": 22656.96,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          },
+          "h7": {
+            "n_calibration": 15,
+            "n_test_eval": 15,
+            "interval_80": {
+              "status": "VALID_CONFORMAL",
+              "nominal_coverage": 0.8,
+              "empirical_coverage": 0.8667,
+              "covered_count": 13,
+              "n_eval": 15,
+              "half_width_liters": 10896.99,
+              "avg_interval_width_liters": 21793.98,
+              "validation_empirical_coverage": 0.8667,
+              "n_calibration": 15
+            },
+            "interval_95": {
+              "status": "INSUFFICIENT_CALIBRATION_SAMPLE",
+              "nominal_coverage": 0.95,
+              "n_calibration": 15,
+              "computed_rank": 16,
+              "required_min_n_cal": 19,
+              "empirical_coverage": null,
+              "half_width_liters": null,
+              "avg_interval_width_liters": null,
+              "reason": "ceil((15 + 1) * 0.95) = 16 > n_cal (15); finite distribution-free split-conformal 95% interval requires n_cal >= 19."
+            },
+            "small_sample_warning": true
+          }
+        }
+      }
+    },
+    "limitations": [
+      "Protocol B uses n_cal = 15 non-overlapping weekly validation origins per zone and horizon. For 95% nominal coverage, ceil((15 + 1) * 0.95) = 16 > 15, so no finite distribution-free split-conformal 95% interval exists; all Protocol B 95% intervals are marked INSUFFICIENT_CALIBRATION_SAMPLE.",
+      "Protocol B 80% Calibration Cov (stored under validation_empirical_coverage for schema compatibility) reflects coverage on the 15 calibration observations used to compute the conformal quantile (13/15 = 0.867 by construction). It is NOT an independent estimate of generalisation performance. Use 80% Test Cov (empirical_coverage) as the independent test evaluation, noting the small-sample caveat (n_test = 15).",
+      "Protocol B 80% intervals are finite (rank = ceil(16 * 0.80) = 13 <= 15) but flagged small_sample_warning=true (n_cal < 30); empirical test coverage fluctuates noticeably across horizons.",
+      "Conformal quantiles assume approximate residual exchangeability; regime shifts or unmodeled leaks can reduce out-of-sample coverage."
+    ]
+  },
+  "baseline_100d": {
+    "status": "INSUFFICIENT_VALIDATION_SAMPLE",
+    "reason": "The original 80/20 baseline split has no dedicated held-out validation partition, and calibrating intervals on the 13\u201320 test observations would leak test data. Reliable 80%/95% coverage estimates require a larger dataset with a separate validation split."
+  }
+}

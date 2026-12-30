@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Vite preview
+node_modules/
+dist/
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional large model binaries saved locally
+models/saved/*.keras
+models/saved/*.h5
+models/saved/*.pkl
+models/saved/*.joblib
+
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Python build and test artifacts
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.tox/
+.nox/
+build/
+*.whl
+pip-wheel-metadata/
+
+# Frontend build artifacts
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local secrets
+secrets/
+credentials/
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.bak
+
+# AI Studio workspace
+.aistudio/
+
+# Exclude documentation folder from GitHub
+docs/

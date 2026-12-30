@@ -1,0 +1,441 @@
+{
+  "disclaimer": "SYNTHETIC DATA \u2014 Injected anomalies are simulated for detector evaluation and do NOT represent confirmed real-world pipe leaks.",
+  "detector_status": {
+    "rolling_zscore": "EXECUTED_STDLIB (window=28d, threshold=\u00b13.0)",
+    "rolling_iqr": "EXECUTED_STDLIB (window=28d, fence=2.0\u00d7IQR)",
+    "regime_conditioned_robust_z": "EXECUTED_STDLIB (train-only calendar/weather Ridge + val-calibrated MAD \u00b13.5)",
+    "isolation_forest_optional": "PENDING_LOCAL_EXECUTION (scikit-learn not installed)"
+  },
+  "synthetic_2y_5zones": {
+    "split_dates": {
+      "train": [
+        "2024-01-01",
+        "2025-05-24",
+        510
+      ],
+      "validation": [
+        "2025-05-25",
+        "2025-09-11",
+        110
+      ],
+      "test": [
+        "2025-09-12",
+        "2025-12-30",
+        110
+      ]
+    },
+    "injected_anomaly_distribution_by_split": {
+      "train": {
+        "total": 14,
+        "by_type": {
+          "meter_spike": 2,
+          "pipe_leak": 10,
+          "supply_drop": 1,
+          "valve_burst": 1
+        }
+      },
+      "validation": {
+        "total": 5,
+        "by_type": {
+          "pipe_leak": 5
+        }
+      },
+      "test": {
+        "total": 5,
+        "by_type": {
+          "pipe_leak": 2,
+          "supply_drop": 1,
+          "valve_burst": 2
+        }
+      }
+    },
+    "regime_calibrations_val_only": {
+      "Z1": {
+        "calibration_split": "validation",
+        "calibration_n": 110,
+        "residual_median_liters": 101.37,
+        "mad_sigma_liters": 1646.55,
+        "mad_threshold_multiplier": 3.5,
+        "flag_band_liters": 5762.94
+      },
+      "Z2": {
+        "calibration_split": "validation",
+        "calibration_n": 110,
+        "residual_median_liters": -764.36,
+        "mad_sigma_liters": 1470.04,
+        "mad_threshold_multiplier": 3.5,
+        "flag_band_liters": 5145.13
+      },
+      "Z3": {
+        "calibration_split": "validation",
+        "calibration_n": 110,
+        "residual_median_liters": -303.52,
+        "mad_sigma_liters": 2323.34,
+        "mad_threshold_multiplier": 3.5,
+        "flag_band_liters": 8131.68
+      },
+      "Z4": {
+        "calibration_split": "validation",
+        "calibration_n": 110,
+        "residual_median_liters": 128.24,
+        "mad_sigma_liters": 992.17,
+        "mad_threshold_multiplier": 3.5,
+        "flag_band_liters": 3472.58
+      },
+      "Z5": {
+        "calibration_split": "validation",
+        "calibration_n": 110,
+        "residual_median_liters": 268.54,
+        "mad_sigma_liters": 790.54,
+        "mad_threshold_multiplier": 3.5,
+        "flag_band_liters": 2766.88
+      }
+    },
+    "primary_evaluation_split": "test",
+    "metrics_validation_split": {
+      "rolling_zscore": {
+        "n_evaluated": 550,
+        "positive_truth_count": 5,
+        "flagged_count": 16,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 16,
+          "tn": 529,
+          "fn": 5
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "false_positive_rate": 0.0294,
+        "per_category_recall": {
+          "pipe_leak": {
+            "total": 5,
+            "detected": 0,
+            "recall": 0.0
+          }
+        }
+      },
+      "rolling_iqr": {
+        "n_evaluated": 550,
+        "positive_truth_count": 5,
+        "flagged_count": 33,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 33,
+          "tn": 512,
+          "fn": 5
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "false_positive_rate": 0.0606,
+        "per_category_recall": {
+          "pipe_leak": {
+            "total": 5,
+            "detected": 0,
+            "recall": 0.0
+          }
+        }
+      },
+      "regime_conditioned_robust_z": {
+        "n_evaluated": 550,
+        "positive_truth_count": 5,
+        "flagged_count": 5,
+        "confusion_matrix": {
+          "tp": 4,
+          "fp": 1,
+          "tn": 544,
+          "fn": 1
+        },
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1_score": 0.8,
+        "false_positive_rate": 0.0018,
+        "per_category_recall": {
+          "pipe_leak": {
+            "total": 5,
+            "detected": 4,
+            "recall": 0.8
+          }
+        }
+      }
+    },
+    "metrics_test_split": {
+      "rolling_zscore": {
+        "n_evaluated": 550,
+        "positive_truth_count": 5,
+        "flagged_count": 18,
+        "confusion_matrix": {
+          "tp": 5,
+          "fp": 13,
+          "tn": 532,
+          "fn": 0
+        },
+        "precision": 0.2778,
+        "recall": 1.0,
+        "f1_score": 0.4348,
+        "false_positive_rate": 0.0239,
+        "per_category_recall": {
+          "pipe_leak": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          },
+          "supply_drop": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "valve_burst": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        }
+      },
+      "rolling_iqr": {
+        "n_evaluated": 550,
+        "positive_truth_count": 5,
+        "flagged_count": 20,
+        "confusion_matrix": {
+          "tp": 4,
+          "fp": 16,
+          "tn": 529,
+          "fn": 1
+        },
+        "precision": 0.2,
+        "recall": 0.8,
+        "f1_score": 0.32,
+        "false_positive_rate": 0.0294,
+        "per_category_recall": {
+          "pipe_leak": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          },
+          "supply_drop": {
+            "total": 1,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "valve_burst": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        }
+      },
+      "regime_conditioned_robust_z": {
+        "n_evaluated": 550,
+        "positive_truth_count": 5,
+        "flagged_count": 12,
+        "confusion_matrix": {
+          "tp": 5,
+          "fp": 7,
+          "tn": 538,
+          "fn": 0
+        },
+        "precision": 0.4167,
+        "recall": 1.0,
+        "f1_score": 0.5882,
+        "false_positive_rate": 0.0128,
+        "per_category_recall": {
+          "pipe_leak": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          },
+          "supply_drop": {
+            "total": 1,
+            "detected": 1,
+            "recall": 1.0
+          },
+          "valve_burst": {
+            "total": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    "metrics_full_dataset_descriptive_only": {
+      "label": "DESCRIPTIVE_ONLY \u2014 NOT AN INDEPENDENT GENERALIZATION ESTIMATE",
+      "warning": "Full-dataset metrics pool training (510d), validation (110d, used to calibrate regime_conditioned_robust_z thresholds), and held-out test (110d) rows. Use metrics_test_split as the primary out-of-sample evaluation.",
+      "metrics": {
+        "rolling_zscore": {
+          "n_evaluated": 3650,
+          "positive_truth_count": 24,
+          "flagged_count": 94,
+          "confusion_matrix": {
+            "tp": 14,
+            "fp": 80,
+            "tn": 3546,
+            "fn": 10
+          },
+          "precision": 0.1489,
+          "recall": 0.5833,
+          "f1_score": 0.2373,
+          "false_positive_rate": 0.0221,
+          "per_category_recall": {
+            "meter_spike": {
+              "total": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "pipe_leak": {
+              "total": 17,
+              "detected": 9,
+              "recall": 0.5294
+            },
+            "supply_drop": {
+              "total": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "valve_burst": {
+              "total": 3,
+              "detected": 2,
+              "recall": 0.6667
+            }
+          }
+        },
+        "rolling_iqr": {
+          "n_evaluated": 3650,
+          "positive_truth_count": 24,
+          "flagged_count": 149,
+          "confusion_matrix": {
+            "tp": 14,
+            "fp": 135,
+            "tn": 3491,
+            "fn": 10
+          },
+          "precision": 0.094,
+          "recall": 0.5833,
+          "f1_score": 0.1618,
+          "false_positive_rate": 0.0372,
+          "per_category_recall": {
+            "meter_spike": {
+              "total": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "pipe_leak": {
+              "total": 17,
+              "detected": 10,
+              "recall": 0.5882
+            },
+            "supply_drop": {
+              "total": 2,
+              "detected": 1,
+              "recall": 0.5
+            },
+            "valve_burst": {
+              "total": 3,
+              "detected": 2,
+              "recall": 0.6667
+            }
+          }
+        },
+        "regime_conditioned_robust_z": {
+          "n_evaluated": 3650,
+          "positive_truth_count": 24,
+          "flagged_count": 44,
+          "confusion_matrix": {
+            "tp": 23,
+            "fp": 21,
+            "tn": 3605,
+            "fn": 1
+          },
+          "precision": 0.5227,
+          "recall": 0.9583,
+          "f1_score": 0.6765,
+          "false_positive_rate": 0.0058,
+          "per_category_recall": {
+            "meter_spike": {
+              "total": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "pipe_leak": {
+              "total": 17,
+              "detected": 16,
+              "recall": 0.9412
+            },
+            "supply_drop": {
+              "total": 2,
+              "detected": 2,
+              "recall": 1.0
+            },
+            "valve_burst": {
+              "total": 3,
+              "detected": 3,
+              "recall": 1.0
+            }
+          }
+        }
+      }
+    },
+    "sample_size_limitation": "Only 24 injected anomaly rows exist across 3,650 zone-days (test split has only 5 positive rows); single missed/false events shift recall/precision significantly."
+  },
+  "baseline_100d": {
+    "note": "No ground-truth anomaly labels exist for baseline_100d; statistical candidates are reported without precision/recall claims. Note that Jan 1 & Jan 26 are known holidays (0.6x factor).",
+    "regime_calibration": {
+      "calibration_split": "train_only_fallback",
+      "calibration_n": 80,
+      "residual_median_liters": -207.71,
+      "mad_sigma_liters": 3411.32,
+      "mad_threshold_multiplier": 3.5,
+      "flag_band_liters": 11939.63
+    },
+    "candidate_counts": {
+      "rolling_zscore": 2,
+      "rolling_iqr": 1,
+      "regime_conditioned_robust_z": 1
+    },
+    "candidates": {
+      "rolling_zscore": [
+        {
+          "date": "2026-01-26",
+          "demand_liters": 26688.0,
+          "expected_liters": 41393.6,
+          "score": 3.1882,
+          "is_flagged": 1,
+          "severity": "medium",
+          "reason": "rolling_z=-3.19 (threshold=\u00b13.0)"
+        },
+        {
+          "date": "2026-03-02",
+          "demand_liters": 57377.0,
+          "expected_liters": 44357.07,
+          "score": 3.6303,
+          "is_flagged": 1,
+          "severity": "medium",
+          "reason": "rolling_z=+3.63 (threshold=\u00b13.0)"
+        }
+      ],
+      "rolling_iqr": [
+        {
+          "date": "2026-01-26",
+          "demand_liters": 26688.0,
+          "expected_liters": 41907.0,
+          "score": 0.5058,
+          "is_flagged": 1,
+          "severity": "medium",
+          "reason": "outside_iqr_fence[29,221,54,261]"
+        }
+      ],
+      "regime_conditioned_robust_z": [
+        {
+          "date": "2026-04-10",
+          "demand_liters": 49547.0,
+          "expected_liters": 61740.43,
+          "residual_liters": -12193.43,
+          "score": 3.5135,
+          "is_flagged": 1,
+          "severity": "medium",
+          "reason": "regime_rz=-3.51 (drop/outage, resid=-12,193 L)"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "source_notebook": "Al-Based Water Demand Forecasting for Campus Operations.ipynb",
+  "data_origin": "original_notebook_synthetic",
+  "disclaimer": "SYNTHETIC DATA extracted verbatim from original executed notebook.",
+  "n_days": 100,
+  "start_date": "2026-01-01",
+  "end_date": "2026-04-10",
+  "total_demand_liters": 4633510,
+  "mean_demand_liters": 46335.1,
+  "missing_rainfall_rows": 95,
+  "train_rows": 80,
+  "test_rows_total": 20,
+  "test_rows_evaluated_original": 13,
+  "dropped_test_dates": [
+    "2026-03-22",
+    "2026-03-23",
+    "2026-03-24",
+    "2026-03-25",
+    "2026-03-26",
+    "2026-03-27",
+    "2026-03-28"
+  ],
+  "original_lstm_metrics": {
+    "n": 13,
+    "test_mean_liters": 52335.31,
+    "test_std_liters": 2752.32,
+    "mae_liters": 2448.86,
+    "rmse_liters": 3325.4,
+    "mape_percent": 4.82,
+    "r2": -0.4598
+  },
+  "naive_lag1_metrics_same_13d": {
+    "n": 13,
+    "test_mean_liters": 52335.31,
+    "test_std_liters": 2752.32,
+    "mae_liters": 3319.0,
+    "rmse_liters": 3818.88,
+    "mape_percent": 6.36,
+    "r2": -0.9252
+  },
+  "train_mean_metrics_same_13d": {
+    "n": 13,
+    "test_mean_liters": 52335.31,
+    "test_std_liters": 2752.32,
+    "mae_liters": 7238.33,
+    "rmse_liters": 7743.95,
+    "mape_percent": 13.59,
+    "r2": -6.9164
+  },
+  "train_mean_liters": 45096.97,
+  "energy_oracle_100d": {
+    "baseline_kwh": 3000.0,
+    "optimized_kwh": 2316.76,
+    "savings_kwh": 683.24,
+    "savings_percent": 22.77,
+    "co2_avoided_kg": 546.6,
+    "note": "Uses actual demand (oracle lower bound), not forecasted demand."
+  },
+  "best_epoch": 6,
+  "epochs_run": 16
+}

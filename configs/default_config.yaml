@@ -1,0 +1,88 @@
+# Smart Campus Water Intelligence — Default Configuration
+# NOTE: All datasets and parameters below are SYNTHETIC / ASSUMED values for
+# portfolio demonstration and must be replaced with real campus meter data and
+# utility specifications prior to operational deployment.
+
+project:
+  name: "Smart Campus Water Intelligence: Demand Forecasting and Resource Analytics"
+  data_disclaimer: "SYNTHETIC DATA — NOT REAL-WORLD CAMPUS MEASUREMENTS"
+  currency: "INR"
+
+baseline_dataset:
+  source_notebook: "Al-Based Water Demand Forecasting for Campus Operations.ipynb"
+  zone_id: "Z1"
+  zone_name: "Hostel A"
+  n_days: 100
+  start_date: "2026-01-01"
+  end_date: "2026-04-10"
+  base_demand_liters: 50000
+  lookback_days: 7
+  train_split_ratio: 0.8
+
+synthetic_dataset:
+  seed: 2026
+  start_date: "2024-01-01"
+  n_days: 730 # 2 full calendar years (includes 2024 leap year through Dec 30, 2025)
+  inject_anomalies: true
+  anomaly_rate_note: "Explicitly labeled synthetic leaks, valve bursts, and meter faults for detector benchmarking"
+
+zones:
+  - zone_id: "Z1"
+    zone_name: "Hostel A"
+    zone_type: "Residential"
+    occupancy_capacity: 420
+    base_demand_liters: 50000
+    tank_capacity_liters: 75000
+    pump_power_kw: 10.0
+    pump_rate_lph: 20000.0
+    fixed_hours_per_day: 3.0
+  - zone_id: "Z2"
+    zone_name: "Hostel B"
+    zone_type: "Residential"
+    occupancy_capacity: 360
+    base_demand_liters: 43000
+    tank_capacity_liters: 65000
+    pump_power_kw: 10.0
+    pump_rate_lph: 20000.0
+    fixed_hours_per_day: 2.75
+  - zone_id: "Z3"
+    zone_name: "Academic Block"
+    zone_type: "Instructional"
+    occupancy_capacity: 1200
+    base_demand_liters: 38000
+    tank_capacity_liters: 60000
+    pump_power_kw: 7.5
+    pump_rate_lph: 16000.0
+    fixed_hours_per_day: 3.0
+  - zone_id: "Z4"
+    zone_name: "Canteen"
+    zone_type: "Food Service"
+    occupancy_capacity: 600
+    base_demand_liters: 28000
+    tank_capacity_liters: 45000
+    pump_power_kw: 5.5
+    pump_rate_lph: 12000.0
+    fixed_hours_per_day: 3.0
+  - zone_id: "Z5"
+    zone_name: "Gardens & Grounds"
+    zone_type: "Irrigation"
+    occupancy_capacity: 0
+    base_demand_liters: 22000
+    tank_capacity_liters: 40000
+    pump_power_kw: 5.5
+    pump_rate_lph: 12000.0
+    fixed_hours_per_day: 2.5
+
+operations_assumptions:
+  grid_co2_kg_per_kwh: 0.80           # India CEA baseline factor used in original notebook
+  off_peak_tariff_inr_per_kwh: 6.50   # Assumed campus commercial off-peak tariff
+  peak_tariff_inr_per_kwh: 9.50       # Assumed campus commercial peak tariff
+  water_supply_cost_inr_per_kl: 15.0  # Assumed municipal/borewell pumping & treatment cost per 1,000 L
+  safety_buffer_ratio: 0.10           # 10% reserve above next-day forecast demand
+  min_tank_reserve_ratio: 0.15        # Minimum emergency dead/fire reserve as share of tank capacity
+
+splitting:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  forecast_horizons: [1, 2, 3, 4, 5, 6, 7]

@@ -1,0 +1,20 @@
+{
+  "ml_package_availability": {
+    "numpy": false,
+    "pandas": false,
+    "sklearn": false,
+    "xgboost": false,
+    "tensorflow": false
+  },
+  "model_execution_status": {
+    "naive_lag_1": "EXECUTED_STDLIB",
+    "seasonal_naive_lag_7": "EXECUTED_STDLIB",
+    "train_mean": "EXECUTED_STDLIB",
+    "ridge_linear_stdlib": "EXECUTED_STDLIB",
+    "sklearn_linear_regression": "PENDING_LOCAL_EXECUTION (scikit-learn not installed)",
+    "random_forest_sklearn": "PENDING_LOCAL_EXECUTION (scikit-learn not installed)",
+    "xgboost_regressor": "PENDING_LOCAL_EXECUTION (xgboost not installed)",
+    "preserved_lstm_retrained_20d": "PENDING_LOCAL_EXECUTION (tensorflow not installed; original 13d results archived separately)"
+  },
+  "generated_at_utc": "2026-12-27T14:47:51.879081+00:00"
+}
